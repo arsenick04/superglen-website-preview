@@ -14,10 +14,27 @@
   const CONFIG = {
     playUrl: 'https://main.superglen.id',
     traktirUrl: 'https://saweria.co/superglen',
+    shareUrl: '', // Kosongkan agar otomatis pakai alamat web aktif (atau isi 'https://superglen.id')
+    shareText:
+      'Barusan nemu game 3D Barongsai seru buat anak 4+: *Superglen*! 🦁🚀\n\nDibuat seorang ayah Indonesia pakai AI untuk mewujudkan imajinasi anaknya bareng keluarga. Mainnya seru, tetap ada kuis suara belajar (berhitung, baca, Indo–Inggris–Mandarin), 0 iklan, 0 chat, dan langsung jalan di browser HP tanpa download.\n\nCoba mainin gratis bareng si kecil di sini:',
   };
+
+  const activeShareUrl = CONFIG.shareUrl
+    || (window.location.protocol.startsWith('http')
+      ? `${window.location.origin}${window.location.pathname}`
+      : 'https://superglen.id');
+  const waShareHref = `https://wa.me/?text=${encodeURIComponent(`${CONFIG.shareText} ${activeShareUrl}`)}`;
 
   document.querySelectorAll('[data-play-link]').forEach((a) => { a.href = CONFIG.playUrl; });
   document.querySelectorAll('[data-saweria-link]').forEach((a) => { a.href = CONFIG.traktirUrl; });
+  document.querySelectorAll('[data-wa-share]').forEach((a) => {
+    a.href = waShareHref;
+    a.addEventListener('click', () => {
+      const r = a.getBoundingClientRect();
+      if (typeof burst === 'function') burst(r.left + r.width / 2, r.top + r.height / 2, 22);
+      if (typeof addCoins === 'function') addCoins(15, 'Makasih sudah bagikan ke WA!', 'wa-share');
+    });
+  });
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
