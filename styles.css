@@ -495,8 +495,9 @@ h1, h2, h3, h4 {
 /* Scroll-synced Rocket Thruster Flames under Superglen! */
 .pinned-flames {
   position: absolute;
-  bottom: -24px;
+  bottom: -34px;
   left: 50%;
+  z-index: -1;
   transform: translateX(-50%) scale(0);
   display: flex;
   gap: 24px;
