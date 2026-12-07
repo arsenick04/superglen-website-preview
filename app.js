@@ -199,34 +199,34 @@
   }
 
   /* ========================================================================
-     4. ACT 1 TOUCHABLE MONSTER BATTLE INSIDE STICKY CINEMA HERO
+     4. ACT 1 TOUCHABLE BOSS BATTLE (ELANG BELANG & RAJA GORILA!)
      ======================================================================== */
   const pinnedGlen = document.getElementById('pinned-glen');
   const actorElang = document.getElementById('actor-elang');
-  const actorTikus = document.getElementById('actor-tikus');
+  const actorGorila = document.getElementById('actor-gorila');
   const tagElang = document.getElementById('tag-elang');
-  const tagTikus = document.getElementById('tag-tikus');
+  const tagGorila = document.getElementById('tag-gorila');
   const cinemaBeam = document.getElementById('cinema-beam');
   const actPill = document.getElementById('act-pill');
 
-  const heroTamed = { elang: false, tikus: false };
+  const heroTamed = { elang: false, gorila: false };
 
   function zapHeroMonster(which) {
-    if (heroTamed.elang && heroTamed.tikus) {
+    if (heroTamed.elang && heroTamed.gorila) {
       heroTamed.elang = false;
-      heroTamed.tikus = false;
+      heroTamed.gorila = false;
       actorElang.classList.remove('happy');
-      actorTikus.classList.remove('happy');
+      actorGorila.classList.remove('happy');
       tagElang.textContent = 'Elang Belang 😠';
-      tagTikus.textContent = 'Tikus Rakus 😠';
-      actPill.textContent = '⚡ Monster balik lagi! Sentuh untuk jinakkan!';
+      tagGorila.textContent = 'Raja Gorila 😠';
+      actPill.textContent = '⚡ Elang & Gorila balik lagi! Sentuh untuk jinakkan!';
       sfx.pop();
       return;
     }
 
-    const key = which || (!heroTamed.tikus ? 'tikus' : 'elang');
-    const el = key === 'elang' ? actorElang : actorTikus;
-    const tag = key === 'elang' ? tagElang : tagTikus;
+    const key = which || (!heroTamed.gorila ? 'gorila' : 'elang');
+    const el = key === 'elang' ? actorElang : actorGorila;
+    const tag = key === 'elang' ? tagElang : tagGorila;
 
     pinnedGlen.classList.remove('zapping');
     cinemaBeam.classList.remove('fire-left', 'fire-right');
@@ -243,21 +243,21 @@
       el.classList.remove('hit');
       heroTamed[key] = true;
       el.classList.add('happy');
-      tag.textContent = key === 'elang' ? 'Elang Belang 😊💛' : 'Tikus Rakus 😊💛';
+      tag.textContent = key === 'elang' ? 'Elang Belang 😊💛' : 'Raja Gorila 😊💛';
       sfx.tame();
-      addCoins(15, key === 'elang' ? 'Elang Jinak!' : 'Tikus Rakus Damai!', `act1-${key}`);
-      if (heroTamed.elang && heroTamed.tikus) {
-        actPill.textContent = '💛 Semua Damai! Scroll ke bawah lihat aksi terbang!';
+      addCoins(15, key === 'elang' ? 'Elang Belang Jinak!' : 'Raja Gorila Damai!', `act1-${key}`);
+      if (heroTamed.elang && heroTamed.gorila) {
+        actPill.textContent = '💛 Elang & Gorila Damai! Scroll ke bawah lihat aksi terbang!';
         sfx.win();
         burst(window.innerWidth / 2, window.innerHeight * 0.42, 42);
       } else {
-        actPill.textContent = key === 'elang' ? '💛 Elang jinak! Sentuh Tikus Rakus!' : '💛 Tikus damai! Sentuh Elang Belang!';
+        actPill.textContent = key === 'elang' ? '💛 Elang jinak! Sekarang sentuh Raja Gorila!' : '💛 Gorila damai! Sekarang sentuh Elang Belang!';
       }
     }, 220);
   }
 
   actorElang.addEventListener('click', () => zapHeroMonster('elang'));
-  actorTikus.addEventListener('click', () => zapHeroMonster('tikus'));
+  actorGorila.addEventListener('click', () => zapHeroMonster('gorila'));
   pinnedGlen.addEventListener('click', () => zapHeroMonster());
 
   /* ========================================================================
@@ -374,9 +374,9 @@
       actorElang.style.pointerEvents = mOp > 0.35 ? 'auto' : 'none';
       actorElang.style.transform = `translate3d(${(-mOut * 160 + cmx * 24).toFixed(1)}px, ${(-mOut * 90 + cmy * 12).toFixed(1)}px, 0) scale(${(1 - mOut * 0.35).toFixed(3)}) rotate(${(-mOut * 18).toFixed(1)}deg)`;
 
-      actorTikus.style.opacity = mOp.toFixed(3);
-      actorTikus.style.pointerEvents = mOp > 0.35 ? 'auto' : 'none';
-      actorTikus.style.transform = `translate3d(${(mOut * 160 + cmx * 20).toFixed(1)}px, ${(mOut * 80 + cmy * 10).toFixed(1)}px, 0) scale(${(1 - mOut * 0.35).toFixed(3)}) rotate(${(mOut * 16).toFixed(1)}deg)`;
+      actorGorila.style.opacity = mOp.toFixed(3);
+      actorGorila.style.pointerEvents = mOp > 0.35 ? 'auto' : 'none';
+      actorGorila.style.transform = `translate3d(${(mOut * 160 + cmx * 20).toFixed(1)}px, ${(mOut * 80 + cmy * 10).toFixed(1)}px, 0) scale(${(1 - mOut * 0.35).toFixed(3)}) rotate(${(mOut * 16).toFixed(1)}deg)`;
 
       // 5. ACT 2–3 FRIENDS (NINO & AARA) ORBIT IN WITH 3D PERSPECTIVE!
       const fIn = range01(p, 0.34, 0.58);
@@ -400,7 +400,7 @@
         dot3.classList.toggle('active', currentAct === 3);
 
         if (currentAct === 1) {
-          if (!(heroTamed.elang && heroTamed.tikus)) actPill.textContent = '⚡ Sentuh Monster untuk Jinakkan!';
+          if (!(heroTamed.elang && heroTamed.gorila)) actPill.textContent = '⚡ Sentuh Elang & Gorila untuk Jinakkan!';
           cinemaHeadline.innerHTML = 'Main jadi pahlawan, <span>pulang bawa ilmu.</span>';
           cinemaSub.textContent = 'Game 3D gratis usia 4+ · Tanpa iklan · Langsung di browser HP.';
           scrollCue.textContent = '↓ Scroll pelan lihat aksinya';
@@ -596,7 +596,7 @@
      ======================================================================== */
   const GALLERY_ITEMS = [
     { id: 'fly', pill: '🚀 Terbang', tag: 'Favorit Anak', title: 'Terbang dengan Roket', desc: 'Melesat tinggi di langit Kota Botanica!', img: './assets/feat-fly.webp', sfx: 'rocket', sfxTxt: '🔊 Roket' },
-    { id: 'laser', pill: '⚡ Lawan Bos', tag: 'Nol Kekerasan', title: 'Sinar Kebaikan', desc: 'Jinakkan Elang Belang & bos usil jadi sahabat.', img: './assets/feat-laser.webp', sfx: 'laser', sfxTxt: '🔊 Sinar' },
+    { id: 'laser', pill: '⚡ Lawan Bos', tag: 'Seru & Aman', title: 'Lawan Gorila & Elang', desc: 'Jinakkan Raja Gorila, Elang Belang & 8 bos usil jadi sahabat!', img: './assets/feat-laser.webp', sfx: 'laser', sfxTxt: '🔊 Sinar' },
     { id: 'quiz', pill: '📚 Kuis 4+', tag: 'Favorit Ortu', title: 'Belajar Sambil Main', desc: 'Berhitung, membaca, Inggris & Mandarin bersuara.', img: './assets/feat-quiz.webp', sfx: 'coin', sfxTxt: '🔊 Koin' },
     { id: 'bike', pill: '🚲 Sepeda', tag: 'Eksplorasi', title: 'Gowes Keliling Kota', desc: 'Ambil sepeda terparkir dan bunyikan belnya!', img: './assets/feat-bike.webp', sfx: 'bike', sfxTxt: '🔔 Kring!' },
     { id: 'skate', pill: '🛹 Skateboard', tag: 'Eksplorasi', title: 'Meluncur di Alun-Alun', desc: 'Koleksi koin emas sambil main papan luncur.', img: './assets/feat-skate.webp', sfx: 'pop', sfxTxt: '🔊 Meluncur' },
@@ -677,29 +677,6 @@
 
   worldDeck.addEventListener('scroll', () => requestAnimationFrame(applyCurved3D), { passive: true });
   requestAnimationFrame(applyCurved3D);
-
-  // 4-Costume Switcher
-  const COSTUMES = [
-    ['Merah Klasik', 'Kostum Barongsai pertama dari imajinasi Glen — ikonik & siap terbang!'],
-    ['Emas Berkilau', 'Kostum Barongsai Emas dari koin hasil membantu warga Botanica!'],
-    ['Merah Putih', 'Semangat pahlawan Indonesia saat melesat di langit Botanica!'],
-    ['Hologram Neon', 'Teknologi rahasia lab Nino dengan aura cahaya keren!'],
-  ];
-  const cTitle = document.getElementById('costume-title');
-  const cCopy = document.getElementById('costume-copy');
-  const cSlots = document.querySelectorAll('.c-slot');
-  const cPills = document.querySelectorAll('.c-pill');
-
-  function pickCostume(i) {
-    cTitle.textContent = COSTUMES[i][0];
-    cCopy.textContent = COSTUMES[i][1];
-    cSlots.forEach((s) => s.classList.toggle('selected', Number(s.dataset.costume) === i));
-    cPills.forEach((p) => p.classList.toggle('selected', Number(p.dataset.costume) === i));
-    sfx.tame();
-    addCoins(5, `Kostum ${COSTUMES[i][0]}`, `cos-${i}`, cPills[i]);
-  }
-  cSlots.forEach((s) => s.addEventListener('click', () => pickCostume(Number(s.dataset.costume))));
-  cPills.forEach((p) => p.addEventListener('click', () => pickCostume(Number(p.dataset.costume))));
 
   /* ========================================================================
      9. SECTION 4: PLAYBOX — VOICE QUIZ (4+) & LUSION PHYSICS 8-BOS ARENA

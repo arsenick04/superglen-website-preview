@@ -350,7 +350,7 @@ h1, h2, h3, h4 {
   will-change: transform;
 }
 
-/* Z-LAYER OCCLUSION TYPOGRAPHY — Sits BEHIND Superglen (z-index: 2 < hero z-index: 5)! */
+/* Z-LAYER OCCLUSION TYPOGRAPHY — Sits high & crisp BEHIND Superglen's crown so every letter is 100% readable! */
 .occlusion-layer {
   position: absolute;
   inset: 0;
@@ -358,45 +358,50 @@ h1, h2, h3, h4 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   pointer-events: none;
   user-select: none;
-  padding-bottom: 12vh;
+  padding: clamp(92px, 12.5svh, 134px) 10px 0;
 }
 
 .occ-word-group {
   position: absolute;
+  top: clamp(92px, 12.5svh, 134px);
+  left: 0;
+  right: 0;
   text-align: center;
   width: 100%;
+  padding-inline: 10px;
   will-change: transform, opacity;
 }
 
 .occ-big {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(64px, 16vw, 210px);
-  line-height: 0.88;
-  letter-spacing: -0.05em;
+  font-size: clamp(48px, 13.4vw, 178px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 12px 40px rgba(10, 29, 66, 0.22);
+  color: #FFFFFF;
+  text-shadow: 0 8px 28px rgba(10, 29, 66, 0.42), 0 2px 0 rgba(10, 29, 66, 0.28);
 }
 
 .occ-stack {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0;
+  gap: 2px;
 }
 
 .occ-stack span {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(50px, 11.5vw, 150px);
+  font-size: clamp(40px, 10.4vw, 132px);
   line-height: 0.9;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
+  color: #FFFFFF;
+  text-shadow: 0 8px 24px rgba(124, 45, 18, 0.35), 0 2px 0 rgba(124, 45, 18, 0.22);
 }
 
 .occ-stack span:nth-child(2) {
@@ -417,7 +422,7 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(11, 19, 43, 0.52);
+  background: rgba(11, 19, 43, 0.58);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 999px;
@@ -452,7 +457,7 @@ h1, h2, h3, h4 {
   background: #FFE156;
 }
 
-/* CENTER 3D PERSPECTIVE STAGE (Pinned Superglen + Monsters + Orbiting Friends!) */
+/* CENTER 3D PERSPECTIVE STAGE (Pinned Superglen + Bosses + Orbiting Friends!) */
 .cinema-stage {
   position: relative;
   z-index: 5;
@@ -460,6 +465,7 @@ h1, h2, h3, h4 {
   width: 100%;
   max-width: 980px;
   margin-inline: auto;
+  padding-top: clamp(36px, 6.5svh, 76px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -471,7 +477,7 @@ h1, h2, h3, h4 {
 .cinema-beam {
   position: absolute;
   left: 50%;
-  top: 48%;
+  top: 52%;
   width: 42%;
   height: 14px;
   border-radius: 999px;
@@ -510,7 +516,7 @@ h1, h2, h3, h4 {
 }
 
 .pinned-glen img {
-  height: clamp(235px, 40svh, 410px);
+  height: clamp(220px, 37svh, 390px);
   width: auto;
   filter: drop-shadow(0 28px 34px rgba(10, 29, 66, 0.42));
   animation: glenIdle 3.6s ease-in-out infinite;
@@ -556,7 +562,7 @@ h1, h2, h3, h4 {
 
 @keyframes flicker { from { transform: scaleY(0.88); } to { transform: scaleY(1.18); } }
 
-/* Monsters flanking Superglen in Act 1 (Touchable!) */
+/* Bosses flanking Superglen in Act 1 (Touchable!) */
 .stage-actor {
   position: absolute;
   cursor: pointer;
@@ -567,25 +573,25 @@ h1, h2, h3, h4 {
   align-items: center;
 }
 
-.actor-elang { left: 4%; top: 10%; }
-.actor-tikus { right: 4%; bottom: 8%; }
+.actor-elang { left: 3%; top: 20%; }
+.actor-gorila { right: 3%; bottom: 6%; }
 
 .actor-elang img {
-  height: clamp(112px, 19svh, 195px);
+  height: clamp(114px, 19svh, 198px);
   width: auto;
   filter: drop-shadow(0 18px 20px rgba(10, 29, 66, 0.38));
   animation: elangHover 3s ease-in-out infinite;
 }
 
-.actor-tikus img {
-  height: clamp(120px, 21svh, 210px);
+.actor-gorila img {
+  height: clamp(124px, 21.5svh, 216px);
   width: auto;
-  filter: drop-shadow(0 18px 20px rgba(10, 29, 66, 0.4));
-  animation: tikusHop 2.7s ease-in-out infinite;
+  filter: drop-shadow(0 18px 20px rgba(10, 29, 66, 0.42));
+  animation: gorilaStomp 2.5s ease-in-out infinite;
 }
 
 @keyframes elangHover { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
-@keyframes tikusHop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes gorilaStomp { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.03); } }
 
 .actor-tag {
   margin-top: 4px;
@@ -1448,13 +1454,53 @@ h1, h2, h3, h4 {
 .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--coral); color: #FFFFFF; }
 .faq-item p { margin: 0; padding: 0 16px 15px; font-size: 14px; color: var(--ink-2); }
 
-.site-footer { background: var(--navy); color: #E2E8F0; padding: 36px 0 calc(36px + env(safe-area-inset-bottom)); }
+.site-footer { background: var(--navy); color: #E2E8F0; padding: 36px 0 calc(84px + env(safe-area-inset-bottom)); }
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .footer-brand { display: flex; align-items: center; gap: 10px; }
 .footer-brand img { width: 40px; height: 40px; object-fit: contain; }
 .footer-brand strong { font-family: var(--font-display); font-size: 20px; color: #FFFFFF; display: block; line-height: 1; }
 .footer-brand small { font-size: 12.5px; color: #94A3B8; }
 .footer-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ALWAYS-VISIBLE FLOATING WHATSAPP SHARE BUTTON */
+.wa-float {
+  position: fixed;
+  right: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 170;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px 0 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2EE673 0%, #16A34A 100%);
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 0 #0F7A35, 0 12px 28px rgba(15, 122, 53, 0.42);
+  transition: transform 0.16s cubic-bezier(0.25, 1.5, 0.5, 1), filter 0.16s ease;
+  user-select: none;
+}
+.wa-float::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  animation: waPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+.wa-float:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.04); }
+.wa-float:active { transform: translateY(2px) scale(0.97); }
+@keyframes waPulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  70% { transform: scale(1.12, 1.24); opacity: 0; }
+  100% { transform: scale(1.12, 1.24); opacity: 0; }
+}
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -1464,7 +1510,7 @@ h1, h2, h3, h4 {
    ========================================================================== */
 @media (max-width: 960px) {
   .nav-links { display: none; }
-  .story-top-grid, .map3d-shell, .costume-bar, .quiz-card, .support-grid { grid-template-columns: 1fr; }
+  .story-top-grid, .map3d-shell, .quiz-card, .support-grid { grid-template-columns: 1fr; }
   .boss-grid, .safety-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1478,13 +1524,18 @@ h1, h2, h3, h4 {
   .nav-treat { min-height: 29px; padding: 4px 10px; font-size: 11.5px; }
   .nav-play { display: none; }
 
-  .cinema-sticky { padding: 54px 0 14px; }
-  .pinned-glen img { height: clamp(205px, 34svh, 290px); }
-  .actor-elang { left: 2%; top: 8%; }
-  .actor-tikus { right: 2%; bottom: 4%; }
-  .actor-elang img { height: 100px; }
-  .actor-tikus img { height: 108px; }
-  .actor-nino img, .actor-aara img { height: 128px; }
+  .cinema-sticky { padding: 52px 0 58px; }
+  .occlusion-layer, .occ-word-group { padding-top: 86px; }
+  .occ-word-group { top: 86px; padding-top: 0; }
+  .occ-big { font-size: clamp(44px, 14vw, 62px); }
+  .occ-stack span { font-size: clamp(36px, 11vw, 52px); }
+  .cinema-stage { padding-top: 40px; }
+  .pinned-glen img { height: clamp(185px, 29svh, 250px); }
+  .actor-elang { left: 1%; top: 18%; }
+  .actor-gorila { right: 1%; bottom: 4%; }
+  .actor-elang img { height: 106px; }
+  .actor-gorila img { height: 116px; }
+  .actor-nino img, .actor-aara img { height: 120px; }
 
   .cinema-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .cinema-cta-row .btn { min-height: 46px; padding: 10px 8px; font-size: 13.5px; }
@@ -1493,8 +1544,9 @@ h1, h2, h3, h4 {
   .safety-strip { grid-template-columns: 1fr; }
   .wall-row { flex-direction: column; }
   .early-pills { width: 100%; }
-  .early-pills .btn, .wa-share-bar .btn { width: 100%; }
+  .early-pills .btn { width: 100%; }
   .btn-wa-soft { font-size: 13.5px; padding: 10px 14px; }
+  .wa-float { right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); min-height: 40px; padding: 0 13px 0 11px; font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -102,7 +102,7 @@
 
         <!-- Top Act Status Pill & Progress Dots -->
         <div class="wrap cinema-top-hud">
-          <span class="act-pill" id="act-pill">⚡ Sentuh Monster untuk Jinakkan!</span>
+          <span class="act-pill" id="act-pill">⚡ Sentuh Elang &amp; Gorila untuk Jinakkan!</span>
           <div class="act-dots" aria-hidden="true">
             <span class="act-dot active" id="dot-1"></span>
             <span class="act-dot" id="dot-2"></span>
@@ -114,16 +114,16 @@
         <div class="cinema-stage" id="cinema-stage">
           <div class="cinema-beam" id="cinema-beam" aria-hidden="true"></div>
 
-          <!-- Act 1 Touchable Monster: Elang Belang -->
+          <!-- Act 1 Touchable Boss: Elang Belang -->
           <div class="stage-actor actor-elang" id="actor-elang" role="button" tabindex="0" aria-label="Sentuh Elang Belang">
             <img src="./assets/enemy-elang.webp" alt="Elang Belang">
             <span class="actor-tag" id="tag-elang">Elang Belang 😠</span>
           </div>
 
-          <!-- Act 1 Touchable Monster: Tikus Rakus -->
-          <div class="stage-actor actor-tikus" id="actor-tikus" role="button" tabindex="0" aria-label="Sentuh Tikus Rakus">
-            <img src="./assets/enemy-tikus.webp" alt="Tikus Rakus">
-            <span class="actor-tag" id="tag-tikus">Tikus Rakus 😠</span>
+          <!-- Act 1 Touchable Boss: Raja Gorila -->
+          <div class="stage-actor actor-gorila" id="actor-gorila" role="button" tabindex="0" aria-label="Sentuh Raja Gorila">
+            <img src="./assets/enemy-gorila.webp" alt="Raja Gorila">
+            <span class="actor-tag" id="tag-gorila">Raja Gorila 😠</span>
           </div>
 
           <!-- Act 2–3 Orbiting Friends: Nino & Aara -->
@@ -312,31 +312,6 @@
 
         <div class="pill-strip" id="world-pills" role="tablist" aria-label="Pilih aksi game"></div>
         <div class="curved-deck" id="world-deck" aria-label="Galeri 3D fitur Superglen"></div>
-
-        <!-- 4-Costume Spotlight -->
-        <div class="costume-bar grid-safe reveal">
-          <div class="costume-frame">
-            <img src="./assets/feat-costumes.webp" alt="4 Kostum Superglen">
-            <div class="costume-slots" id="costume-slots">
-              <button type="button" class="c-slot selected" data-costume="0" aria-label="Merah Klasik"></button>
-              <button type="button" class="c-slot" data-costume="1" aria-label="Emas"></button>
-              <button type="button" class="c-slot" data-costume="2" aria-label="Merah Putih"></button>
-              <button type="button" class="c-slot" data-costume="3" aria-label="Hologram"></button>
-            </div>
-          </div>
-          <div>
-            <p class="kicker" style="margin-bottom:4px"><span class="kicker-dot"></span>4 Kostum Superglen</p>
-            <h3 id="costume-title" style="font-size:22px;margin-bottom:3px">Merah Klasik</h3>
-            <p id="costume-copy" style="margin:0;font-size:13.5px;color:var(--ink-2)">Kostum Barongsai pertama dari imajinasi Glen — ikonik &amp; siap terbang!</p>
-            <div class="costume-pills" id="costume-pills">
-              <button type="button" class="c-pill selected" data-costume="0"><span class="swatch" style="background:#F43F30"></span>Merah</button>
-              <button type="button" class="c-pill" data-costume="1"><span class="swatch" style="background:#FFB800"></span>Emas</button>
-              <button type="button" class="c-pill" data-costume="2"><span class="swatch" style="background:linear-gradient(135deg,#F43F30 50%,#FFF 50%)"></span>Merah Putih</button>
-              <button type="button" class="c-pill" data-costume="3"><span class="swatch" style="background:linear-gradient(135deg,#0EA5E9,#D946EF)"></span>Hologram</button>
-            </div>
-            <span class="free-pill">✓ Semua kostum dibuka dari koin main — nol top-up!</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -358,7 +333,7 @@
 
           <div class="mode-switch" role="tablist" aria-label="Pilih mini-game">
             <button type="button" class="mode-tab active" role="tab" aria-selected="true" id="tab-quiz-mode" data-mode="quiz">📚 Kuis Suara (4+)</button>
-            <button type="button" class="mode-tab" role="tab" aria-selected="false" id="tab-boss-mode" data-mode="boss">✨ Jinakkan 8 Bos</button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" id="tab-boss-mode" data-mode="boss">🦍 Lawan Gorila &amp; 8 Bos</button>
           </div>
         </div>
 
@@ -411,22 +386,6 @@
           <div class="safety-pill"><span class="safety-ico">🔊</span><div><h4>Ramah Usia 4+</h4><p>Semua soal dibacakan suara.</p></div></div>
           <div class="safety-pill"><span class="safety-ico">🔄</span><div><h4>Tanpa Game Over</h4><p>Salah? Boleh coba lagi tanpa stres.</p></div></div>
           <div class="safety-pill"><span class="safety-ico">💛</span><div><h4>Nol Kekerasan</h4><p>Musuh dijinakkan jadi teman.</p></div></div>
-        </div>
-
-        <div class="wa-share-bar reveal">
-          <div class="wa-share-copy">
-            <span class="wa-share-badge" aria-hidden="true">
-              <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-            </span>
-            <div>
-              <strong>Bermanfaat buat si kecil? Bagikan ke Grup WA Ortu!</strong>
-              <small>Bantu orang tua lain tahu ada game 3D edukasi gratis (4+) tanpa iklan &amp; tanpa install.</small>
-            </div>
-          </div>
-          <a class="btn btn-wa" href="https://wa.me/" target="_blank" rel="noopener" data-wa-share>
-            <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-            Bagikan ke WhatsApp
-          </a>
         </div>
       </div>
     </section>
@@ -575,13 +534,15 @@
       <div class="footer-btns">
         <a class="btn btn-play btn-sm" href="https://main.superglen.id" target="_blank" rel="noopener" data-play-link>▶ Main Gratis</a>
         <a class="btn btn-treat btn-sm" href="#traktir">🍦 Traktir Daddy &amp; Glen</a>
-        <a class="btn btn-wa btn-sm" href="https://wa.me/" target="_blank" rel="noopener" data-wa-share>
-          <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-          Share WA
-        </a>
       </div>
     </div>
   </footer>
+
+  <!-- ALWAYS-VISIBLE FLOATING WHATSAPP SHARE BUTTON -->
+  <a class="wa-float" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Bagikan Superglen ke WhatsApp" data-wa-share>
+    <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span>Share WA</span>
+  </a>
 
   <script src="./app.js" defer></script>
 </body>
