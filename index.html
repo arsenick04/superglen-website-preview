@@ -272,32 +272,33 @@
 
       <div class="wrap">
         <div class="reveal">
-          <p class="kicker"><span class="kicker-dot"></span>Peta 3D Interaktif Kota Botanica</p>
-          <h2 class="sec-title" id="dunia-title">Ketuk pin di peta, kamera 3D langsung terbang ke sana!</h2>
+          <p class="kicker"><span class="kicker-dot"></span>Landmark 3D Asli dari Dalam Game</p>
+          <h2 class="sec-title" id="dunia-title">Intip bangunan ikonik Kota Botanica dari dekat!</h2>
         </div>
 
-        <!-- MOON ATLAS 3D CAMERA PAN/ZOOM MAP -->
+        <!-- INTERACTIVE 3D CLOSE-UP LANDMARK CAMERA STAGE -->
         <div class="map3d-shell grid-safe reveal">
           <div class="map3d-viewport">
             <div class="map3d-camera" id="map3d-camera">
-              <img src="./assets/world-botanica.webp" alt="Peta 3D Kota Botanica">
-              <button type="button" class="map-pin active" style="left:50%;top:48%" data-pin="0">🏙️ Pusat Kota</button>
-              <button type="button" class="map-pin" style="left:26%;top:32%" data-pin="1">🏯 Bukit Barongsai</button>
-              <button type="button" class="map-pin" style="left:74%;top:42%" data-pin="2">🍎 Pasar Botanica</button>
-              <button type="button" class="map-pin" style="left:46%;top:74%" data-pin="3">🌳 Alun-Alun</button>
+              <img id="map-main-img" src="./assets/world-bukit.webp" alt="Close-up Gedung Barongsai Tua di Kota Botanica">
+              <span class="map-live-badge" id="map-live-badge">🏯 Gedung Barongsai Tua</span>
             </div>
           </div>
 
           <div class="map-info-card">
-            <img class="map-thumb" id="map-thumb" src="./assets/world-botanica.webp" alt="Pusat Kota Botanica">
-            <h3 id="map-loc-title" style="font-size:22px">🏙️ Pusat Kota Botanica</h3>
-            <p id="map-loc-desc" style="margin:0;font-size:14px;color:var(--ink-2)">Kota 3D warna-warni yang aman dijelajahi bebas — lengkap dengan peta mini di layar.</p>
-            <div class="map-pin-pills" id="map-pin-pills">
-              <button type="button" class="mp-btn active" data-pin="0">Pusat Kota</button>
-              <button type="button" class="mp-btn" data-pin="1">Bukit</button>
-              <button type="button" class="mp-btn" data-pin="2">Pasar</button>
-              <button type="button" class="mp-btn" data-pin="3">Alun-Alun</button>
+            <p class="kicker" style="margin-bottom:2px"><span class="kicker-dot"></span>Foto Langsung dari Game 3D</p>
+            <h3 id="map-loc-title" style="font-size:clamp(22px,2.8vw,28px)">🏯 Gedung Barongsai Tua</h3>
+            <p id="map-loc-desc" style="margin:0;font-size:14.5px;color:var(--ink-2)">Bangunan berkepala Barongsai ikonik di atas bukit pinus — tempat rahasia kostum super Glen &amp; lab Nino!</p>
+
+            <div class="map-pin-pills" id="map-pin-pills" role="tablist" aria-label="Pilih lokasi close-up Kota Botanica">
+              <button type="button" class="mp-btn active" role="tab" aria-selected="true" data-pin="0">🏯 Gedung Barongsai</button>
+              <button type="button" class="mp-btn" role="tab" aria-selected="false" data-pin="1">🕰️ Alun-Alun</button>
+              <button type="button" class="mp-btn" role="tab" aria-selected="false" data-pin="2">🍎 Pasar Botanica</button>
+              <button type="button" class="mp-btn" role="tab" aria-selected="false" data-pin="3">🏫 Sekolah Glen</button>
+              <button type="button" class="mp-btn" role="tab" aria-selected="false" data-pin="4">🏮 Menara Lampion</button>
             </div>
+
+            <a class="btn btn-play btn-sm" href="https://main.superglen.id" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:4px" data-play-link>▶ Jelajahi Langsung Gratis</a>
           </div>
         </div>
 

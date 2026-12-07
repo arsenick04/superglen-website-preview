@@ -487,44 +487,56 @@
   }
 
   /* ========================================================================
-     7. SECTION 3: INTERACTIVE 3D WORLD MAP CAMERA (MOON ATLAS EFFECT!)
+     7. SECTION 3: INTERACTIVE 3D CLOSE-UP LANDMARK CAMERA (REAL GAME SHOTS!)
      ======================================================================== */
   const MAP_LOCS = [
     {
-      title: '🏙️ Pusat Kota Botanica',
-      desc: 'Kota 3D warna-warni yang aman dijelajahi bebas — lengkap dengan peta mini di layar.',
-      img: './assets/world-botanica.webp',
-      cam: 'rotateX(12deg) rotateY(0deg) scale(1.06) translate3d(0%, 0%, 0)',
-      sfx: 'coin',
-    },
-    {
-      title: '🏯 Bukit Gedung Barongsai',
-      desc: 'Naiki bukit hijau untuk menemukan gedung Barongsai kuno & laboratorium rahasia Nino!',
+      badge: '🏯 Gedung Barongsai Tua',
+      title: '🏯 Gedung Barongsai Tua',
+      desc: 'Bangunan berkepala Barongsai ikonik di atas bukit pinus — tempat rahasia kostum super Glen & lab Nino!',
       img: './assets/world-bukit.webp',
-      cam: 'rotateX(16deg) rotateY(10deg) scale(1.26) translate3d(12%, 10%, 0)',
+      cam: 'rotateX(4deg) rotateY(-4deg) scale(1.04)',
       sfx: 'tame',
     },
     {
+      badge: '🕰️ Alun-Alun & Menara Jam',
+      title: '🕰️ Alun-Alun & Menara Jam',
+      desc: 'Pusat keramaian Kota Botanica dengan menara jam, air mancur, koin melayang & gerbang lomba seru!',
+      img: './assets/world-alun.webp',
+      cam: 'rotateX(5deg) rotateY(4deg) scale(1.05)',
+      sfx: 'coin',
+    },
+    {
+      badge: '🍎 Pasar Botanica',
       title: '🍎 Pasar Botanica',
-      desc: 'Susuri deretan kios warna-warni dan bantu pedagang menjaga makanan dari Tikus Rakus!',
+      desc: 'Kios warna-warni tempat warga berbelanja — dan lokasi misi seru menjinakkan Tikus Rakus!',
       img: './assets/world-pasar.webp',
-      cam: 'rotateX(15deg) rotateY(-10deg) scale(1.26) translate3d(-12%, 4%, 0)',
+      cam: 'rotateX(4deg) rotateY(-5deg) scale(1.05)',
       sfx: 'bike',
     },
     {
-      title: '🌳 Alun-Alun Kota',
-      desc: 'Ruang terbuka luas favorit anak-anak untuk berlari, melompat, dan main skateboard!',
-      img: './assets/world-alun.webp',
-      cam: 'rotateX(18deg) rotateY(3deg) scale(1.24) translate3d(2%, -10%, 0)',
+      badge: '🏫 Sekolah Glen & Aara',
+      title: '🏫 Sekolah Glen & Aara',
+      desc: 'Sekolah ceria dengan bendera Merah Putih berkibar — titik awal petualangan Glen dan Aara!',
+      img: './assets/world-sekolah.webp',
+      cam: 'rotateX(5deg) rotateY(3deg) scale(1.05)',
       sfx: 'pop',
+    },
+    {
+      badge: '🏮 Menara Lampion',
+      title: '🏮 Menara Lampion & Bukit',
+      desc: 'Sudut jalanan asri dengan sepeda terparkir dan Gedung Barongsai terlihat gagah di puncak bukit!',
+      img: './assets/world-botanica.webp',
+      cam: 'rotateX(4deg) rotateY(-3deg) scale(1.04)',
+      sfx: 'rocket',
     },
   ];
 
   const mapCamera = document.getElementById('map3d-camera');
-  const mapThumb = document.getElementById('map-thumb');
+  const mapMainImg = document.getElementById('map-main-img');
+  const mapLiveBadge = document.getElementById('map-live-badge');
   const mapLocTitle = document.getElementById('map-loc-title');
   const mapLocDesc = document.getElementById('map-loc-desc');
-  const mapPins = document.querySelectorAll('.map-pin');
   const mapBtns = document.querySelectorAll('.mp-btn');
 
   function playSfxName(name) {
@@ -540,22 +552,27 @@
   function focusMapPin(idx) {
     const loc = MAP_LOCS[idx];
     mapCamera.style.transform = loc.cam;
-    mapThumb.style.opacity = '0.45';
+    mapMainImg.style.opacity = '0.35';
     setTimeout(() => {
-      mapThumb.src = loc.img;
-      mapThumb.alt = loc.title;
-      mapThumb.style.opacity = '1';
-    }, 120);
+      mapMainImg.src = loc.img;
+      mapMainImg.alt = loc.title;
+      mapMainImg.style.opacity = '1';
+    }, 110);
+    mapLiveBadge.textContent = loc.badge;
     mapLocTitle.textContent = loc.title;
     mapLocDesc.textContent = loc.desc;
-    mapPins.forEach((p) => p.classList.toggle('active', Number(p.dataset.pin) === idx));
-    mapBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.pin) === idx));
+    mapBtns.forEach((b) => {
+      const on = Number(b.dataset.pin) === idx;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
     playSfxName(loc.sfx);
     addCoins(5, loc.title, `map-${idx}`);
   }
 
-  mapPins.forEach((p) => p.addEventListener('click', () => focusMapPin(Number(p.dataset.pin))));
   mapBtns.forEach((b) => b.addEventListener('click', () => focusMapPin(Number(b.dataset.pin))));
+  // Preload all 5 close-up landmark shots for instant zero-lag switching
+  MAP_LOCS.forEach((l) => { const im = new Image(); im.src = l.img; });
 
   /* ========================================================================
      8. SECTION 3B: 3D PERSPECTIVE CURVED GALLERY (UNLISTED PAINTINGS STYLE)
