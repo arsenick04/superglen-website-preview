@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SUPERGLEN — Interactive Storybook Arcade Engine
+   SUPERGLEN — Full-Page Multi-Section Parallax & Interactive Arcade Engine
    Zero dependencies · 60fps Lerp Parallax · Web Audio SFX · Speech Synthesis
    ========================================================================== */
 
@@ -11,7 +11,7 @@
    */
   const SUPERGLEN_CONFIG = {
     playUrl: 'https://main.superglen.id',
-    saweriaUrl: 'https://saweria.co/superglen', // <- Ganti dengan link Saweria asli jika berbeda
+    saweriaUrl: 'https://saweria.co/superglen',
     socials: {
       tiktok: 'https://www.tiktok.com',
       instagram: 'https://www.instagram.com',
@@ -20,13 +20,8 @@
     },
   };
 
-  // Apply configured URLs cleanly across the page
-  document.querySelectorAll('[data-play-link]').forEach((a) => {
-    a.href = SUPERGLEN_CONFIG.playUrl;
-  });
-  document.querySelectorAll('[data-saweria-link]').forEach((a) => {
-    a.href = SUPERGLEN_CONFIG.saweriaUrl;
-  });
+  document.querySelectorAll('[data-play-link]').forEach((a) => { a.href = SUPERGLEN_CONFIG.playUrl; });
+  document.querySelectorAll('[data-saweria-link]').forEach((a) => { a.href = SUPERGLEN_CONFIG.saweriaUrl; });
   document.querySelectorAll('[data-social]').forEach((a) => {
     const key = a.dataset.social;
     if (SUPERGLEN_CONFIG.socials[key]) a.href = SUPERGLEN_CONFIG.socials[key];
@@ -35,7 +30,7 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ========================================================================
-     1. WEB AUDIO SYNTHESIZER (Playful, Gentle, Kid-Friendly Sound Effects)
+     1. WEB AUDIO SYNTHESIZER (Kid-Friendly Tactile Sound Effects)
      ======================================================================== */
   class SoundEngine {
     constructor() {
@@ -56,7 +51,7 @@
       return this.ctx;
     }
 
-    tone(freq, duration, type = 'sine', volume = 0.12, startOffset = 0, endFreq = null) {
+    tone(freq, duration, type = 'sine', volume = 0.11, startOffset = 0, endFreq = null) {
       const ctx = this.ensureContext();
       if (!ctx) return;
       const now = ctx.currentTime + startOffset;
@@ -76,69 +71,54 @@
       osc.stop(now + duration + 0.02);
     }
 
-    playPop() {
-      this.tone(420, 0.09, 'triangle', 0.1, 0, 680);
-    }
-
+    playPop() { this.tone(440, 0.08, 'triangle', 0.1, 0, 700); }
     playCoin() {
       this.tone(987.77, 0.09, 'sine', 0.11, 0);
-      this.tone(1318.51, 0.22, 'sine', 0.12, 0.08);
+      this.tone(1318.51, 0.2, 'sine', 0.12, 0.075);
     }
-
     playRocket() {
       const ctx = this.ensureContext();
       if (!ctx) return;
-      // Rising synth jet + soft noise burst
-      this.tone(160, 0.55, 'sawtooth', 0.07, 0, 760);
-      this.tone(320, 0.45, 'triangle', 0.08, 0.05, 1040);
-      const bufferSize = ctx.sampleRate * 0.45;
+      this.tone(160, 0.5, 'sawtooth', 0.065, 0, 760);
+      this.tone(320, 0.42, 'triangle', 0.08, 0.05, 1020);
+      const bufferSize = Math.floor(ctx.sampleRate * 0.4);
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
-      }
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
       const noise = ctx.createBufferSource();
       noise.buffer = buffer;
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(500, ctx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(2200, ctx.currentTime + 0.45);
+      filter.frequency.setValueAtTime(520, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(2200, ctx.currentTime + 0.4);
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+      gain.gain.setValueAtTime(0.07, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
       noise.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
       noise.start();
     }
-
     playBikeBell() {
-      this.tone(1568, 0.14, 'sine', 0.11, 0);
-      this.tone(2093, 0.14, 'sine', 0.08, 0.02);
-      this.tone(1568, 0.18, 'sine', 0.11, 0.16);
-      this.tone(2093, 0.2, 'sine', 0.08, 0.18);
+      this.tone(1568, 0.13, 'sine', 0.11, 0);
+      this.tone(2093, 0.13, 'sine', 0.07, 0.02);
+      this.tone(1568, 0.17, 'sine', 0.11, 0.15);
+      this.tone(2093, 0.18, 'sine', 0.07, 0.17);
     }
-
     playLaser() {
-      this.tone(1100, 0.18, 'sawtooth', 0.06, 0, 260);
-      this.tone(880, 0.16, 'triangle', 0.07, 0.04, 340);
+      this.tone(1120, 0.18, 'sawtooth', 0.06, 0, 260);
+      this.tone(860, 0.16, 'triangle', 0.07, 0.04, 340);
     }
-
     playSplash() {
       this.tone(340, 0.12, 'sine', 0.09, 0, 620);
       this.tone(520, 0.14, 'sine', 0.08, 0.09, 880);
     }
-
     playTameSparkle() {
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((n, idx) => this.tone(n, 0.18, 'triangle', 0.11, idx * 0.06));
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => this.tone(n, 0.17, 'triangle', 0.1, idx * 0.055));
     }
-
     playVictory() {
-      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
-      notes.forEach((n, idx) => this.tone(n, 0.28, 'triangle', 0.13, idx * 0.085));
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((n, idx) => this.tone(n, 0.25, 'triangle', 0.12, idx * 0.08));
     }
-
     playGentleRetry() {
       this.tone(330, 0.12, 'sine', 0.08, 0, 290);
       this.tone(290, 0.14, 'sine', 0.08, 0.1, 260);
@@ -154,17 +134,14 @@
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'id-ID';
       utter.rate = 0.96;
-      utter.pitch = 1.12;
+      utter.pitch = 1.1;
       const voices = window.speechSynthesis.getVoices();
       const idVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('id'));
       if (idVoice) utter.voice = idVoice;
       window.speechSynthesis.speak(utter);
-    } catch (_) {
-      // Speech synthesis gracefully skipped if unavailable
-    }
+    } catch (_) {}
   }
 
-  // Sound toggle button
   const soundToggle = document.getElementById('sound-toggle');
   const soundIconOn = document.getElementById('sound-icon-on');
   const soundIconOff = document.getElementById('sound-icon-off');
@@ -172,21 +149,14 @@
   soundToggle.addEventListener('click', () => {
     sfx.enabled = !sfx.enabled;
     soundToggle.setAttribute('aria-pressed', String(sfx.enabled));
-    soundToggle.setAttribute(
-      'aria-label',
-      sfx.enabled ? 'Suara efek aktif, klik untuk mematikan' : 'Suara efek mati, klik untuk mengaktifkan'
-    );
     soundIconOn.hidden = !sfx.enabled;
     soundIconOff.hidden = sfx.enabled;
-    if (sfx.enabled) {
-      sfx.playCoin();
-    } else if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    if (sfx.enabled) sfx.playCoin();
+    else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   });
 
   /* ========================================================================
-     2. LIGHTWEIGHT CONFETTI & SPARKLE CANVAS ENGINE (0% Idle CPU)
+     2. CONFETTI & SPARKLE CANVAS ENGINE (0% Idle CPU)
      ======================================================================== */
   const fxCanvas = document.getElementById('fx-canvas');
   const fxCtx = fxCanvas.getContext('2d');
@@ -200,17 +170,16 @@
   resizeFx();
   window.addEventListener('resize', resizeFx, { passive: true });
 
-  function spawnBurst(x, y, count = 24, palette = ['#FFC93C', '#D41E24', '#45B058', '#38B0FF', '#FFFFFF']) {
+  function spawnBurst(x, y, count = 22, palette = ['#FFC93C', '#D41E24', '#43AF56', '#32A8FF', '#FFFFFF']) {
     if (prefersReducedMotion.matches) return;
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-      const speed = 3 + Math.random() * 6.5;
+      const speed = 2.8 + Math.random() * 6.2;
       particles.push({
-        x,
-        y,
+        x, y,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 3.5,
-        size: 5 + Math.random() * 6,
+        vy: Math.sin(angle) * speed - 3.2,
+        size: 5 + Math.random() * 5.5,
         color: palette[i % palette.length],
         rot: Math.random() * Math.PI * 2,
         vrot: (Math.random() - 0.5) * 0.25,
@@ -230,11 +199,8 @@
       p.vy += 0.22;
       p.vx *= 0.985;
       p.rot += p.vrot;
-      p.life -= 0.018;
-      if (p.life <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
+      p.life -= 0.02;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
       fxCtx.save();
       fxCtx.globalAlpha = Math.max(0, p.life);
       fxCtx.translate(p.x, p.y);
@@ -249,15 +215,11 @@
       }
       fxCtx.restore();
     }
-    if (particles.length > 0) {
-      fxRaf = requestAnimationFrame(tickFx);
-    } else {
-      fxRaf = 0;
-    }
+    fxRaf = particles.length > 0 ? requestAnimationFrame(tickFx) : 0;
   }
 
   /* ========================================================================
-     3. GAMIFIED HERO COIN HUD SYSTEM
+     3. HERO COIN HUD SYSTEM
      ======================================================================== */
   let coins = 0;
   let toastTimer = 0;
@@ -270,7 +232,6 @@
   function awardCoins(amount, label, uniqueKey = null, originEl = null) {
     if (uniqueKey && rewardedKeys.has(uniqueKey)) return;
     if (uniqueKey) rewardedKeys.add(uniqueKey);
-
     coins += amount;
     coinCountEl.textContent = String(coins);
     coinHudBtn.classList.remove('bump');
@@ -280,149 +241,174 @@
     coinToastText.textContent = `+${amount} Koin · ${label}`;
     coinToast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => coinToast.classList.remove('show'), 2300);
+    toastTimer = setTimeout(() => coinToast.classList.remove('show'), 2200);
 
     if (originEl) {
-      const rect = originEl.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, ['#FFC93C', '#FFE694', '#D41E24']);
+      const r = originEl.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 16, ['#FFC93C', '#FFE694', '#D41E24']);
     }
   }
 
   coinHudBtn.addEventListener('click', () => {
     sfx.playCoin();
-    const rect = coinHudBtn.getBoundingClientRect();
-    spawnBurst(rect.left + rect.width / 2, rect.bottom, 14, ['#FFC93C', '#FFE694']);
+    const r = coinHudBtn.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.bottom, 14, ['#FFC93C', '#FFE694']);
     coinToastText.textContent = coins === 0
-      ? 'Klik Superglen, Kuis & Musuh untuk kumpulkan Koin!'
+      ? 'Ketuk Superglen, kartu, kuis & musuh untuk kumpulkan Koin!'
       : `Keren! Kamu sudah kumpulkan ${coins} Koin Pahlawan!`;
     coinToast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => coinToast.classList.remove('show'), 2500);
+    toastTimer = setTimeout(() => coinToast.classList.remove('show'), 2400);
   });
 
   /* ========================================================================
-     4. 60FPS SMOOTH-LERPED MULTI-LAYER PARALLAX + SCROLL PROGRESS + DOCK
+     4. FULL-PAGE MULTI-SECTION PARALLAX ENGINE (EVERY SECTION MOVES!)
      ======================================================================== */
   const heroEl = document.getElementById('mulai');
-  const heroParallaxNodes = [...heroEl.querySelectorAll('[data-parallax-x], [data-scroll-speed]')];
-  const parallaxWords = document.getElementById('parallax-words');
-  const starfield = document.getElementById('starfield');
-  const storyBigG = document.getElementById('story-big-g');
+  const saweriaEl = document.getElementById('dukung');
   const scrollRailFill = document.getElementById('scroll-rail-fill');
   const floatingDock = document.getElementById('floating-dock');
   const dockCloseBtn = document.getElementById('dock-close');
   let dockDismissed = false;
 
-  if (dockCloseBtn) {
-    dockCloseBtn.addEventListener('click', () => {
-      dockDismissed = true;
-      floatingDock.classList.remove('visible');
-      sfx.playPop();
-    });
-  }
+  dockCloseBtn.addEventListener('click', () => {
+    dockDismissed = true;
+    floatingDock.classList.remove('visible');
+    sfx.playPop();
+  });
 
-  // Generate twinkling stars inside the Taming Arena starfield
-  for (let i = 0; i < 36; i++) {
+  // Populate Starfield in Section 6B & Floating Hearts in Section 8
+  const starfield = document.getElementById('starfield');
+  for (let i = 0; i < 40; i++) {
     const dot = document.createElement('span');
     dot.className = 'star-dot';
-    const size = 2.5 + (i % 4) * 1.3;
+    const size = 2.5 + (i % 4) * 1.25;
     dot.style.width = `${size}px`;
     dot.style.height = `${size}px`;
-    dot.style.left = `${(i * 29) % 98}%`;
-    dot.style.top = `${(i * 43) % 94}%`;
-    dot.style.animationDelay = `${(i * 0.37) % 3.2}s`;
+    dot.style.left = `${(i * 29) % 97}%`;
+    dot.style.top = `${(i * 41) % 94}%`;
+    dot.style.animationDelay = `${(i * 0.35) % 3}s`;
     if (i % 3 === 0) dot.style.background = '#FFFFFF';
     starfield.appendChild(dot);
   }
+
+  const heartsBg = document.getElementById('saweria-hearts-bg');
+  for (let i = 0; i < 14; i++) {
+    const h = document.createElement('span');
+    h.className = 'bg-heart';
+    h.textContent = i % 2 === 0 ? '♥' : '★';
+    h.style.left = `${(i * 19 + 4) % 94}%`;
+    h.style.top = `${(i * 27 + 6) % 90}%`;
+    h.style.fontSize = `${20 + (i % 4) * 8}px`;
+    heartsBg.appendChild(h);
+  }
+
+  const heroParallaxNodes = [...heroEl.querySelectorAll('[data-px], [data-scroll-y]')];
+  const scrollYNodes = [...document.querySelectorAll('section:not(#mulai) [data-scroll-y]')];
+  const scrollXNodes = [...document.querySelectorAll('[data-scroll-x]')];
+  const desktopParallaxNodes = [...document.querySelectorAll('[data-desktop-parallax]')];
 
   let targetMx = 0;
   let targetMy = 0;
   let currentMx = 0;
   let currentMy = 0;
-  let currentScroll = window.scrollY || 0;
+  let smoothScroll = window.scrollY || 0;
 
   heroEl.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || prefersReducedMotion.matches) return;
-    const rect = heroEl.getBoundingClientRect();
-    targetMx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    targetMy = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    const r = heroEl.getBoundingClientRect();
+    targetMx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    targetMy = ((e.clientY - r.top) / r.height) * 2 - 1;
   });
 
-  heroEl.addEventListener('pointerleave', () => {
-    targetMx = 0;
-    targetMy = 0;
-  });
+  heroEl.addEventListener('pointerleave', () => { targetMx = 0; targetMy = 0; });
 
-  // Gentle mobile tilt support if available
   window.addEventListener('deviceorientation', (e) => {
     if (prefersReducedMotion.matches || e.gamma === null || e.beta === null) return;
-    targetMx = Math.max(-1, Math.min(1, e.gamma / 30));
-    targetMy = Math.max(-1, Math.min(1, (e.beta - 45) / 35));
+    targetMx = Math.max(-1, Math.min(1, e.gamma / 28));
+    targetMy = Math.max(-1, Math.min(1, (e.beta - 45) / 32));
   }, { passive: true });
 
-  function updateParallaxFrame() {
+  function animateParallax() {
     const scrollY = window.scrollY || 0;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const vh = window.innerHeight || 800;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
 
-    // Update scroll rail & floating dock
+    // Top scroll rail
     scrollRailFill.style.width = `${Math.min(100, (scrollY / maxScroll) * 100).toFixed(2)}%`;
-    const dockThreshold = 520;
-    const nearFooter = scrollY > maxScroll - 260;
-    floatingDock.classList.toggle('visible', !dockDismissed && scrollY > dockThreshold && !nearFooter);
+
+    // Smart Dock visibility: hide while inside Hero, Saweria section, or Footer so ZERO overlap!
+    const heroRect = heroEl.getBoundingClientRect();
+    const saweriaRect = saweriaEl.getBoundingClientRect();
+    const inHero = heroRect.bottom > vh * 0.45;
+    const inSaweria = saweriaRect.top < vh * 0.85 && saweriaRect.bottom > vh * 0.15;
+    const nearBottom = scrollY > maxScroll - 160;
+    floatingDock.classList.toggle('visible', !dockDismissed && !inHero && !inSaweria && !nearBottom);
 
     if (!prefersReducedMotion.matches) {
-      // Smooth lerp for silky pointer parallax
-      currentMx += (targetMx - currentMx) * 0.08;
-      currentMy += (targetMy - currentMy) * 0.08;
-      currentScroll += (scrollY - currentScroll) * 0.16;
+      currentMx += (targetMx - currentMx) * 0.085;
+      currentMy += (targetMy - currentMy) * 0.085;
+      smoothScroll += (scrollY - smoothScroll) * 0.18;
 
-      // Hero layers (only animate when hero is near viewport)
-      const heroRect = heroEl.getBoundingClientRect();
+      // 1. Hero multi-layer parallax (pointer + gyro + scroll)
       if (heroRect.bottom > -120) {
-        const clampedScroll = Math.max(0, Math.min(currentScroll, 900));
-        for (const node of heroParallaxNodes) {
-          const px = Number(node.dataset.parallaxX || 0);
-          const py = Number(node.dataset.parallaxY || 0);
-          const sp = Number(node.dataset.scrollSpeed || 0);
+        const clamped = Math.max(0, Math.min(smoothScroll, 900));
+        for (const el of heroParallaxNodes) {
+          const px = Number(el.dataset.px || 0);
+          const py = Number(el.dataset.py || 0);
+          const sy = Number(el.dataset.scrollY || 0);
           const tx = currentMx * px;
-          const ty = currentMy * py + clampedScroll * sp;
-          node.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+          const ty = currentMy * py + clamped * sy;
+          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
         }
       }
 
-      // Explorer horizontal marquee words parallax
-      if (parallaxWords) {
-        const r = parallaxWords.parentElement.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < window.innerHeight) {
-          const offset = (window.innerHeight - r.top) * -0.22;
-          parallaxWords.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0)`;
+      // 2. Vertical parallax across Story, Trust, Quiz, Taming Moon/Stars, and Saweria Hearts!
+      for (const el of scrollYNodes) {
+        const parent = el.closest('section') || el.parentElement;
+        const r = parent.getBoundingClientRect();
+        if (r.bottom > -80 && r.top < vh + 80) {
+          const speed = Number(el.dataset.scrollY || 0);
+          const centerDelta = (r.top + r.height * 0.5) - vh * 0.5;
+          const ty = centerDelta * speed;
+          el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
         }
       }
 
-      // Starfield vertical parallax
-      if (starfield) {
-        const r = starfield.parentElement.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < window.innerHeight) {
-          const offset = (r.top - window.innerHeight * 0.5) * 0.14;
-          starfield.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      // 3. Horizontal kinetic scroll-linked tracks & giant typography!
+      for (const el of scrollXNodes) {
+        const parent = el.parentElement;
+        const r = parent.getBoundingClientRect();
+        if (r.bottom > -80 && r.top < vh + 80) {
+          const speed = Number(el.dataset.scrollX || 0);
+          const progress = vh - r.top;
+          const tx = progress * speed;
+          el.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
         }
       }
 
-      // Story section giant "G" watermark parallax
-      if (storyBigG) {
-        const r = storyBigG.parentElement.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < window.innerHeight) {
-          const offset = (r.top - window.innerHeight * 0.4) * -0.14;
-          storyBigG.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      // 4. Desktop-only staggered Polaroid parallax (keeps mobile swipe deck crisp & straight)
+      const isDesktop = window.innerWidth > 640;
+      for (const el of desktopParallaxNodes) {
+        if (!isDesktop) {
+          if (el.style.transform) el.style.transform = '';
+          continue;
+        }
+        const parent = el.closest('section');
+        const r = parent.getBoundingClientRect();
+        if (r.bottom > -80 && r.top < vh + 80) {
+          const speed = Number(el.dataset.desktopParallax || 0);
+          const delta = (r.top + r.height * 0.5) - vh * 0.5;
+          el.style.transform = `translate3d(0, ${(delta * speed).toFixed(1)}px, 0)`;
         }
       }
     }
 
-    requestAnimationFrame(updateParallaxFrame);
+    requestAnimationFrame(animateParallax);
   }
-  requestAnimationFrame(updateParallaxFrame);
+  requestAnimationFrame(animateParallax);
 
-  // Scroll Reveal Observer (fast & responsive on anchor jumps too)
+  // Fast Scroll Reveal Observer
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -437,232 +423,193 @@
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
   /* ========================================================================
-     5. INTERACTIVE HERO STAGE (ROCKET LAUNCH + CHARACTER GREETINGS)
+     5. INTERACTIVE HERO STAGE
      ======================================================================== */
   const stageGlen = document.getElementById('stage-glen');
   const stageNino = document.getElementById('stage-nino');
   const stageAara = document.getElementById('stage-aara');
   const rocketBtn = document.getElementById('rocket-btn');
   const stageBubble = document.getElementById('stage-bubble');
-  let bubbleTimer = 0;
 
-  function showStageBubble(message) {
-    stageBubble.textContent = message;
-    stageBubble.classList.add('visible');
-    clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => stageBubble.classList.remove('visible'), 2600);
+  function setStageBubble(text) {
+    stageBubble.textContent = text;
+    stageBubble.classList.remove('pop');
+    void stageBubble.offsetWidth;
+    stageBubble.classList.add('pop');
   }
 
-  function triggerRocketLaunch() {
+  function launchRocket() {
     if (stageGlen.classList.contains('launching')) return;
     stageGlen.classList.add('launching');
     sfx.playRocket();
-    showStageBubble('WUUUSH! Ayo terbang keliling Kota Botanica! 🚀');
-
-    const rect = stageGlen.getBoundingClientRect();
-    spawnBurst(rect.left + rect.width / 2, rect.bottom - 50, 26, ['#FFC93C', '#FF6B00', '#FFF7B2', '#D41E24']);
+    setStageBubble('WUUUSH! Ayo terbang keliling Kota Botanica! 🚀');
+    const r = stageGlen.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.bottom - 40, 26, ['#FFC93C', '#FF6B00', '#FFF7B2', '#D41E24']);
     awardCoins(15, 'Roket Superglen Menyala!', 'rocket-first', rocketBtn);
-
-    setTimeout(() => {
-      stageGlen.classList.remove('launching');
-    }, 1260);
+    setTimeout(() => stageGlen.classList.remove('launching'), 1220);
   }
 
-  rocketBtn.addEventListener('click', triggerRocketLaunch);
-  stageGlen.addEventListener('click', triggerRocketLaunch);
-  stageGlen.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      triggerRocketLaunch();
-    }
+  rocketBtn.addEventListener('click', launchRocket);
+  stageGlen.addEventListener('click', launchRocket);
+  stageNino.addEventListener('click', () => {
+    sfx.playPop();
+    setStageBubble('Nino: “Halo! Siap pecahkan kuis seru bareng aku?” 💙');
+    awardCoins(5, 'Menyapa Nino', 'greet-nino', stageNino);
+  });
+  stageAara.addEventListener('click', () => {
+    sfx.playPop();
+    setStageBubble('Aara: “Ayo cari jejak Tikus Rakus di Pasar!” ⭐');
+    awardCoins(5, 'Menyapa Aara', 'greet-aara', stageAara);
   });
 
-  function greetNino() {
-    sfx.playPop();
-    showStageBubble('Nino: "Halo! Siap pecahkan kuis seru bersamaku?" 💙');
-    awardCoins(5, 'Menyapa Nino', 'greet-nino', stageNino);
+  /* ========================================================================
+     6. SECTION 2: INTERACTIVE STORY BEATS & GLEN VIDEO PLAYER
+     ======================================================================== */
+  const STORY_BEATS = [
+    'Saya bukan programmer. Tapi saya ingin Glen tumbuh dengan satu keyakinan: <strong>imajinasi anak itu berharga dan layak diwujudkan.</strong> Jadi malam demi malam setelah Glen tidur, saya belajar membangun dunianya pelan-pelan dibantu AI.',
+    'Setiap pagi, Glen langsung jadi penguji pertamanya. Ia memilih warna kostum, kasih ide bos yang lucu, sampai menari-nari pakai kostum barongsai di depan TV setiap kali Superglen terbang!',
+    'Melihat tawa Glen, semua rasa lelah langsung hilang. Sekarang Superglen kami bagikan <strong>gratis dan tanpa iklan</strong> supaya anak-anak Indonesia lain juga bisa ikut bermain sambil belajar.',
+  ];
+
+  const beatBtns = document.querySelectorAll('.beat-btn');
+  const beatPanel = document.getElementById('story-beat-panel');
+
+  beatBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.beat);
+      beatBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      beatPanel.innerHTML = STORY_BEATS[idx];
+      sfx.playPop();
+      awardCoins(5, `Membaca Babak ${idx + 1}`, `story-beat-${idx}`, btn);
+    });
+  });
+
+  const glenVideo = document.getElementById('glen-video');
+  const videoToggleBtn = document.getElementById('video-toggle-btn');
+  if (glenVideo && videoToggleBtn) {
+    videoToggleBtn.addEventListener('click', () => {
+      if (glenVideo.paused) {
+        glenVideo.play().catch(() => {});
+        videoToggleBtn.textContent = '⏸';
+      } else {
+        glenVideo.pause();
+        videoToggleBtn.textContent = '▶';
+      }
+      sfx.playPop();
+    });
   }
-
-  function greetAara() {
-    sfx.playPop();
-    showStageBubble('Aara: "Ayo cari jejak Tikus Rakus di Pasar!" ⭐');
-    awardCoins(5, 'Menyapa Aara', 'greet-aara', stageAara);
-  }
-
-  stageNino.addEventListener('click', greetNino);
-  stageNino.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); greetNino(); } });
-  stageAara.addEventListener('click', greetAara);
-  stageAara.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); greetAara(); } });
-
-  // Welcome bubble shortly after load
-  setTimeout(() => showStageBubble('Ketuk Superglen atau klik tombol roket! 🚀'), 1100);
 
   /* ========================================================================
-     6. INTERACTIVE KOTA BOTANICA EXPLORER + 4-COSTUME SPOTLIGHT STUDIO
+     7. SECTION 3: INTERACTIVE TAP-TO-VERIFY FATHER'S RULES
      ======================================================================== */
-  const EXPLORER_DATA = {
-    aksi: [
-      {
-        id: 'fly',
-        emoji: '🚀',
-        tag: 'Part 1',
-        title: 'Terbang dengan Roket',
-        mini: 'Melesat di langit Botanica',
-        badge: 'Momen Favorit Anak',
-        desc: 'Roket menyala dan Superglen melesat di atas Kota Botanica. Momen yang selalu bikin anak teriak kegirangan!',
-        img: './assets/feat-fly.webp',
-        alt: 'Superglen terbang dengan roket di atas Kota Botanica',
-        sfxLabel: '🔊 Bunyi Roket!',
-        sfxType: 'rocket',
-      },
-      {
-        id: 'quiz',
-        emoji: '📚',
-        tag: 'Edukasi',
-        title: 'Belajar Tanpa Terasa',
-        mini: 'Berhitung, Inggris, Mandarin',
-        badge: 'Favorit Orang Tua',
-        desc: 'Kuis muncul di tengah petualangan lengkap dengan suara. Anak menjawab dengan senang hati karena ingin lanjut main!',
-        img: './assets/feat-quiz.webp',
-        alt: 'Tampilan kuis bahasa Inggris di dalam game Superglen',
-        sfxLabel: '🔊 Bunyi Koin Benar!',
-        sfxType: 'coin',
-      },
-      {
-        id: 'laser',
-        emoji: '✨',
-        tag: 'Tanpa Kekerasan',
-        title: 'Jinakkan Musuh',
-        mini: 'Seru tanpa darah & game over',
-        badge: 'Aman untuk Anak',
-        desc: 'Hadapi Elang Belang dan bos nakal lainnya dengan sinar kebaikan. Tidak ada yang mati — musuh jadi jinak dan berteman!',
-        img: './assets/feat-laser.webp',
-        alt: 'Superglen menembakkan sinar kebaikan ke Elang Belang',
-        sfxLabel: '🔊 Sinar Kebaikan!',
-        sfxType: 'laser',
-      },
-      {
-        id: 'bike',
-        emoji: '🚲',
-        tag: 'Eksplorasi',
-        title: 'Naik Sepeda Keliling Kota',
-        mini: 'Bunyikan bel kring-kring!',
-        badge: 'Santai & Seru',
-        desc: 'Ambil sepeda yang terparkir di pinggir jalan, lalu kayuh keliling taman dan pasar sambil membunyikan bel!',
-        img: './assets/feat-bike.webp',
-        alt: 'Glen mengendarai sepeda di jalan Kota Botanica',
-        sfxLabel: '🔔 Kring-Kring!',
-        sfxType: 'bike',
-      },
-      {
-        id: 'skate',
-        emoji: '🛹',
-        tag: 'Eksplorasi',
-        title: 'Meluncur Skateboard',
-        mini: 'Gaya keren di alun-alun',
-        badge: 'Bebas Jelajah',
-        desc: 'Keluarkan papan luncur dan meluncur mulus melintasi alun-alun Kota Botanica sambil mengumpulkan koin emas.',
-        img: './assets/feat-skate.webp',
-        alt: 'Glen bermain skateboard di alun-alun kota',
-        sfxLabel: '🔊 Efek Meluncur!',
-        sfxType: 'pop',
-      },
-      {
-        id: 'cheetah',
-        emoji: '🐆',
-        tag: 'Part 2',
-        isPart2: true,
-        title: 'Lomba Lari Cheetah',
-        mini: 'Adu cepat di Padang Savana',
-        badge: 'Petualangan Part 2',
-        desc: 'Berlari sekencang angin melawan Cheetah Lincah di Padang Savana yang luas dan penuh kejutan!',
-        img: './assets/feat-cheetah-race.webp',
-        alt: 'Lomba lari Superglen melawan Cheetah Lincah',
-        sfxLabel: '🔊 Efek Lari Cepat!',
-        sfxType: 'rocket',
-      },
-      {
-        id: 'shark',
-        emoji: '🦈',
-        tag: 'Part 2',
-        isPart2: true,
-        title: 'Balap Renang Hiu Biru',
-        mini: 'Menyelam di Pantai Botanica',
-        badge: 'Petualangan Part 2',
-        desc: 'Berenang secepatnya melawan Hiu Biru di teluk Pantai Botanica sampai ia jadi teman berenang!',
-        img: './assets/feat-shark-swim.webp',
-        alt: 'Balap renang melawan Hiu Biru di pantai Botanica',
-        sfxLabel: '🔊 Cipratan Ombak!',
-        sfxType: 'splash',
-      },
-    ],
-    kota: [
-      {
-        id: 'botanica',
-        emoji: '🏙️',
-        tag: 'Peta Utama',
-        title: 'Pusat Kota Botanica',
-        mini: 'Kota 3D cerah & ramah anak',
-        badge: 'Dunia Terbuka 3D',
-        desc: 'Kota kecil warna-warni yang aman dijelajahi anak secara bebas — lengkap dengan peta mini di pojok layar.',
-        img: './assets/world-botanica.webp',
-        alt: 'Pemandangan Kota Botanica dari atas',
-        sfxLabel: '🔊 Suara Kota!',
-        sfxType: 'coin',
-      },
-      {
-        id: 'bukit',
-        emoji: '🏯',
-        tag: 'Misteri',
-        title: 'Bukit Gedung Barongsai',
-        mini: 'Asal kostum super Glen',
-        badge: 'Lokasi Bersejarah',
-        desc: 'Naiki perbukitan hijau untuk menemukan gedung Barongsai kuno dan laboratorium rahasia milik Nino!',
-        img: './assets/world-bukit.webp',
-        alt: 'Bukit dengan gedung Barongsai tua',
-        sfxLabel: '🔊 Efek Ajaib!',
-        sfxType: 'tame',
-      },
-      {
-        id: 'pasar',
-        emoji: '🍎',
-        tag: 'Misi Seru',
-        title: 'Pasar Botanica',
-        mini: 'Kios buah & jajanan warga',
-        badge: 'Misi Tikus Rakus',
-        desc: 'Susuri deretan kios warna-warni dan bantu para pedagang menjaga makanan kota dari keusilan Tikus Rakus!',
-        img: './assets/world-pasar.webp',
-        alt: 'Pasar kota dengan kios warna-warni',
-        sfxLabel: '🔔 Bel Sepeda Pasar!',
-        sfxType: 'bike',
-      },
-      {
-        id: 'alun',
-        emoji: '🌳',
-        tag: 'Taman',
-        title: 'Alun-Alun Kota',
-        mini: 'Tempat favorit main skateboard',
-        badge: 'Ruang Terbuka',
-        desc: 'Hamparan taman luas di tengah kota tempat anak bebas berlari, melompat, dan mencoba trik skateboard.',
-        img: './assets/world-alun.webp',
-        alt: 'Alun-alun Kota Botanica',
-        sfxLabel: '🔊 Efek Ceria!',
-        sfxType: 'pop',
-      },
-    ],
-  };
+  document.querySelectorAll('[data-rule]').forEach((card, idx) => {
+    const proof = card.querySelector('.rule-proof');
+    const badge = card.querySelector('.rule-tap-badge');
+    card.addEventListener('click', () => {
+      const open = proof.hidden;
+      proof.hidden = !open;
+      card.classList.toggle('expanded', open);
+      badge.textContent = open ? 'Tutup' : 'Ketuk info';
+      sfx.playPop();
+      if (open) awardCoins(5, 'Cek Aturan Ayah', `rule-${idx}`, card);
+    });
+  });
 
-  let activeTab = 'aksi';
-  let activeExplorerItem = EXPLORER_DATA.aksi[0];
-  const activityGrid = document.getElementById('activity-grid');
-  const consoleScreen = document.getElementById('console-screen');
-  const consoleImg = document.getElementById('console-img');
-  const consoleBadge = document.getElementById('console-badge');
-  const consoleTitle = document.getElementById('console-title');
-  const consoleDesc = document.getElementById('console-desc');
-  const consoleSfxBtn = document.getElementById('console-sfx-btn');
+  /* ========================================================================
+     8. SECTION 4: COMPACT SWIPEABLE BOTANICA DECK + JUMP PILLS + COSTUMES
+     Zero scrolling back up — tapping a pill slides the card RIGHT HERE!
+     ======================================================================== */
+  const FEATURES = [
+    {
+      id: 'fly', pill: '🚀 Terbang', badge: 'Favorit Anak',
+      title: 'Terbang dengan Roket',
+      desc: 'Nyalakan roket dan melesat di atas Kota Botanica! Momen yang selalu bikin anak bersorak kegirangan.',
+      img: './assets/feat-fly.webp', alt: 'Superglen terbang dengan roket di atas Kota Botanica',
+      sfxLabel: '🔊 Roket!', sfxType: 'rocket',
+    },
+    {
+      id: 'quiz', pill: '📚 Kuis Suara', badge: 'Favorit Orang Tua',
+      title: 'Belajar Tanpa Terasa Dipaksa',
+      desc: 'Kuis berhitung, membaca, Inggris & Mandarin muncul di tengah misi lengkap dibacakan dengan suara.',
+      img: './assets/feat-quiz.webp', alt: 'Kuis bahasa Inggris di dalam game Superglen',
+      sfxLabel: '🔊 Koin Benar!', sfxType: 'coin',
+    },
+    {
+      id: 'laser', pill: '✨ Jinakkan', badge: 'Tanpa Kekerasan',
+      title: 'Jinakkan Musuh Jadi Teman',
+      desc: 'Hadapi Elang Belang dan bos usil lainnya pakai sinar kebaikan. Nol darah, nol kekerasan!',
+      img: './assets/feat-laser.webp', alt: 'Superglen menjinakkan Elang Belang',
+      sfxLabel: '🔊 Sinar!', sfxType: 'laser',
+    },
+    {
+      id: 'bike', pill: '🚲 Sepeda', badge: 'Santai & Seru',
+      title: 'Naik Sepeda Keliling Kota',
+      desc: 'Ambil sepeda yang terparkir di pinggir jalan, lalu kayuh keliling taman sambil bunyikan bel!',
+      img: './assets/feat-bike.webp', alt: 'Glen naik sepeda di Kota Botanica',
+      sfxLabel: '🔔 Kring-Kring!', sfxType: 'bike',
+    },
+    {
+      id: 'skate', pill: '🛹 Skateboard', badge: 'Bebas Jelajah',
+      title: 'Meluncur di Alun-Alun',
+      desc: 'Keluarkan papan luncur dan meluncur mulus melintasi alun-alun sambil kumpulkan koin emas.',
+      img: './assets/feat-skate.webp', alt: 'Glen main skateboard di alun-alun',
+      sfxLabel: '🔊 Meluncur!', sfxType: 'pop',
+    },
+    {
+      id: 'cheetah', pill: '🐆 Cheetah', badge: 'Part 2', isPart2: true,
+      title: 'Lomba Lari Lawan Cheetah',
+      desc: 'Adu cepat melawan Cheetah Lincah di Padang Savana yang luas dan penuh kejutan!',
+      img: './assets/feat-cheetah-race.webp', alt: 'Lomba lari melawan Cheetah Lincah',
+      sfxLabel: '🔊 Lari Cepat!', sfxType: 'rocket',
+    },
+    {
+      id: 'shark', pill: '🦈 Hiu Biru', badge: 'Part 2', isPart2: true,
+      title: 'Balap Renang Lawan Hiu Biru',
+      desc: 'Berenang secepatnya di teluk Pantai Botanica sampai Hiu Biru mau jadi teman berenang!',
+      img: './assets/feat-shark-swim.webp', alt: 'Balap renang melawan Hiu Biru',
+      sfxLabel: '🔊 Ombak!', sfxType: 'splash',
+    },
+    {
+      id: 'botanica', pill: '🏙️ Kota', badge: 'Dunia 3D',
+      title: 'Pusat Kota Botanica',
+      desc: 'Kota kecil 3D warna-warni yang bebas dijelajahi anak — lengkap dengan peta mini di layar.',
+      img: './assets/world-botanica.webp', alt: 'Pemandangan Kota Botanica dari atas',
+      sfxLabel: '🔊 Kota!', sfxType: 'coin',
+    },
+    {
+      id: 'bukit', pill: '🏯 Bukit', badge: 'Lokasi Rahasia',
+      title: 'Bukit Gedung Barongsai',
+      desc: 'Naiki perbukitan hijau untuk menemukan gedung Barongsai kuno dan lab rahasia milik Nino!',
+      img: './assets/world-bukit.webp', alt: 'Bukit dengan gedung Barongsai tua',
+      sfxLabel: '🔊 Ajaib!', sfxType: 'tame',
+    },
+    {
+      id: 'pasar', pill: '🍎 Pasar', badge: 'Misi Seru',
+      title: 'Pasar Botanica',
+      desc: 'Susuri kios buah warna-warni dan bantu para pedagang menjaga makanan dari Tikus Rakus!',
+      img: './assets/world-pasar.webp', alt: 'Pasar kota dengan kios warna-warni',
+      sfxLabel: '🔔 Bel Pasar!', sfxType: 'bike',
+    },
+    {
+      id: 'alun', pill: '🌳 Alun-alun', badge: 'Taman Kota',
+      title: 'Alun-Alun Kota',
+      desc: 'Hamparan taman terbuka tempat anak bebas berlari, melompat, dan mencoba trik skateboard.',
+      img: './assets/world-alun.webp', alt: 'Alun-alun Kota Botanica',
+      sfxLabel: '🔊 Ceria!', sfxType: 'pop',
+    },
+  ];
 
-  function playExplorerSfx(type) {
+  const pillsBar = document.getElementById('feature-pills-bar');
+  const featureDeck = document.getElementById('feature-deck');
+  const deckPrev = document.getElementById('deck-prev');
+  const deckNext = document.getElementById('deck-next');
+  let activeFeatIdx = 0;
+
+  function playFeatureSfx(type) {
     if (type === 'rocket') sfx.playRocket();
     else if (type === 'bike') sfx.playBikeBell();
     else if (type === 'laser') sfx.playLaser();
@@ -672,96 +619,101 @@
     else sfx.playPop();
   }
 
-  function selectExplorerItem(item, withSound = true) {
-    activeExplorerItem = item;
-    consoleScreen.classList.add('switching');
-    setTimeout(() => {
-      consoleImg.src = item.img;
-      consoleImg.alt = item.alt;
-      consoleBadge.textContent = item.badge;
-      consoleTitle.textContent = item.title;
-      consoleDesc.textContent = item.desc;
-      consoleSfxBtn.textContent = item.sfxLabel;
-      consoleScreen.classList.remove('switching');
-    }, 110);
-
-    activityGrid.querySelectorAll('.activity-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.id === item.id);
+  function highlightFeature(idx) {
+    activeFeatIdx = idx;
+    [...pillsBar.children].forEach((p, i) => {
+      p.classList.toggle('active', i === idx);
+      p.setAttribute('aria-selected', String(i === idx));
     });
+    [...featureDeck.children].forEach((c, i) => {
+      c.classList.toggle('is-active', i === idx);
+    });
+  }
 
+  function jumpToFeature(idx, withSound = true) {
+    const safeIdx = Math.max(0, Math.min(FEATURES.length - 1, idx));
+    highlightFeature(safeIdx);
+    const card = featureDeck.children[safeIdx];
+    const pill = pillsBar.children[safeIdx];
+    if (card) {
+      const targetLeft = card.offsetLeft - (featureDeck.clientWidth - card.clientWidth) / 2;
+      featureDeck.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+    if (pill) {
+      pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
     if (withSound) {
-      playExplorerSfx(item.sfxType);
-      awardCoins(5, `Mengintip ${item.title}`, `exp-${item.id}`);
+      const item = FEATURES[safeIdx];
+      playFeatureSfx(item.sfxType);
+      awardCoins(5, `Intip ${item.title}`, `feat-${item.id}`);
     }
   }
 
-  function renderExplorerGrid() {
-    const items = EXPLORER_DATA[activeTab];
-    activityGrid.innerHTML = '';
-    items.forEach((item) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'activity-btn' + (item.id === activeExplorerItem.id ? ' active' : '');
-      btn.dataset.id = item.id;
-      btn.innerHTML = `
-        <div class="activity-btn-top">
-          <span class="activity-emoji" aria-hidden="true">${item.emoji}</span>
-          <span class="activity-tag ${item.isPart2 ? 'part2' : ''}">${item.tag}</span>
-        </div>
-        <strong>${item.title}</strong>
-        <span class="mini-desc">${item.mini}</span>
-      `;
-      btn.addEventListener('click', () => selectExplorerItem(item, true));
-      activityGrid.appendChild(btn);
-    });
-  }
+  FEATURES.forEach((item, idx) => {
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'feat-pill' + (idx === 0 ? ' active' : '');
+    pill.role = 'tab';
+    pill.setAttribute('aria-selected', String(idx === 0));
+    pill.textContent = item.pill;
+    pill.addEventListener('click', () => jumpToFeature(idx, true));
+    pillsBar.appendChild(pill);
 
-  document.querySelectorAll('.picker-tab').forEach((tabBtn) => {
-    tabBtn.addEventListener('click', () => {
-      activeTab = tabBtn.dataset.tab;
-      document.querySelectorAll('.picker-tab').forEach((t) => {
-        t.setAttribute('aria-selected', String(t === tabBtn));
+    const card = document.createElement('article');
+    card.className = 'feature-card' + (idx === 0 ? ' is-active' : '');
+    card.innerHTML = `
+      <div class="feature-card-media">
+        <img src="${item.img}" alt="${item.alt}">
+        <span class="feature-card-badge ${item.isPart2 ? 'part2' : ''}">${item.badge}</span>
+        <button type="button" class="card-sfx-btn">${item.sfxLabel}</button>
+      </div>
+      <div class="feature-card-body">
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+      </div>
+    `;
+    const sfxBtn = card.querySelector('.card-sfx-btn');
+    sfxBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playFeatureSfx(item.sfxType);
+      const r = sfxBtn.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top, 15);
+      awardCoins(5, `Efek ${item.title}`, `sfx-${item.id}`);
+    });
+    card.addEventListener('click', () => jumpToFeature(idx, true));
+    featureDeck.appendChild(card);
+  });
+
+  // Sync active pill when user swipes horizontally on iPhone
+  let deckScrollDebounce = 0;
+  featureDeck.addEventListener('scroll', () => {
+    clearTimeout(deckScrollDebounce);
+    deckScrollDebounce = setTimeout(() => {
+      const center = featureDeck.scrollLeft + featureDeck.clientWidth / 2;
+      let closest = 0;
+      let minDist = Infinity;
+      [...featureDeck.children].forEach((card, i) => {
+        const cardCenter = card.offsetLeft + card.clientWidth / 2;
+        const dist = Math.abs(center - cardCenter);
+        if (dist < minDist) { minDist = dist; closest = i; }
       });
-      activityGrid.setAttribute('aria-labelledby', tabBtn.id);
-      activeExplorerItem = EXPLORER_DATA[activeTab][0];
-      renderExplorerGrid();
-      selectExplorerItem(activeExplorerItem, true);
-    });
-  });
+      if (closest !== activeFeatIdx) {
+        highlightFeature(closest);
+        const pill = pillsBar.children[closest];
+        if (pill) pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }, 80);
+  }, { passive: true });
 
-  // Preload explorer images for instant zero-lag switching
-  [...EXPLORER_DATA.aksi, ...EXPLORER_DATA.kota].forEach((item) => {
-    const preload = new Image();
-    preload.src = item.img;
-  });
+  deckPrev.addEventListener('click', () => jumpToFeature(activeFeatIdx - 1, true));
+  deckNext.addEventListener('click', () => jumpToFeature(activeFeatIdx + 1, true));
 
-  consoleSfxBtn.addEventListener('click', () => {
-    playExplorerSfx(activeExplorerItem.sfxType);
-    const rect = consoleSfxBtn.getBoundingClientRect();
-    spawnBurst(rect.left + rect.width / 2, rect.top, 14);
-  });
-
-  renderExplorerGrid();
-  selectExplorerItem(EXPLORER_DATA.aksi[0], false);
-
-  // Interactive 4-Costume Studio
+  // 4-Costume Spotlight Studio
   const COSTUMES = [
-    {
-      name: 'Merah Klasik',
-      desc: 'Kostum Barongsai pertama hasil imajinasi Glen — ikonik, hangat, dan siap terbang menjaga Kota Botanica!',
-    },
-    {
-      name: 'Emas Berkilau',
-      desc: 'Kostum Barongsai Emas spesial yang terbuka dari Koin hasil membantu warga dan menjawab kuis!',
-    },
-    {
-      name: 'Merah Putih',
-      desc: 'Kostum kebanggaan pahlawan Indonesia — bersinar gagah saat melesat di langit Botanica!',
-    },
-    {
-      name: 'Hologram Neon',
-      desc: 'Teknologi canggih dari laboratorium Nino dengan aura cahaya futuristik — favorit anak-anak!',
-    },
+    { name: 'Merah Klasik', desc: 'Kostum Barongsai pertama dari imajinasi Glen — gagah, hangat, dan siap terbang menjaga kota!' },
+    { name: 'Emas Berkilau', desc: 'Kostum Barongsai Emas spesial yang terbuka dari Koin hasil menolong warga dan jawab kuis!' },
+    { name: 'Merah Putih', desc: 'Kostum kebanggaan pahlawan Indonesia — bersinar gagah saat melesat di langit Botanica!' },
+    { name: 'Hologram Neon', desc: 'Kostum futuristik buatan laboratorium Nino dengan aura cahaya keren favorit anak-anak!' },
   ];
 
   const costumeNameEl = document.getElementById('costume-name');
@@ -769,74 +721,62 @@
   const costumeSlots = document.querySelectorAll('.costume-slot');
   const costumePills = document.querySelectorAll('.costume-pick-btn');
 
-  function pickCostume(idx, withSound = true) {
+  function pickCostume(idx) {
     const c = COSTUMES[idx];
     costumeNameEl.textContent = c.name;
     costumeDescEl.textContent = c.desc;
     costumeSlots.forEach((s) => s.classList.toggle('selected', Number(s.dataset.costume) === idx));
     costumePills.forEach((p) => p.classList.toggle('selected', Number(p.dataset.costume) === idx));
-    if (withSound) {
-      sfx.playTameSparkle();
-      awardCoins(5, `Coba Kostum ${c.name}`, `costume-${idx}`);
-    }
+    sfx.playTameSparkle();
+    awardCoins(5, `Kostum ${c.name}`, `costume-${idx}`, costumePills[idx]);
   }
 
   costumeSlots.forEach((s) => s.addEventListener('click', () => pickCostume(Number(s.dataset.costume))));
   costumePills.forEach((p) => p.addEventListener('click', () => pickCostume(Number(p.dataset.costume))));
 
   /* ========================================================================
-     7. INTERACTIVE PRE-SD QUIZ ARENA (5 CURRICULUM QUESTIONS + VOICE!)
+     9. SECTION 5: INTERACTIVE PRE-SD QUIZ ARENA WITH VOICE
      ======================================================================== */
   const QUIZ_QUESTIONS = [
     {
-      topic: 'Bahasa Inggris',
-      visual: '🐱',
+      topic: 'Bahasa Inggris', visual: '🐱',
       question: 'Apa bahasa Inggrisnya “kucing”?',
       spoken: 'Apa bahasa Inggrisnya kucing?',
-      options: ['bird', 'cat', 'dog'],
-      answer: 'cat',
+      options: ['bird', 'cat', 'dog'], answer: 'cat',
       praise: 'Hebat, Pahlawan! Kucing bahasa Inggrisnya “cat”!',
     },
     {
-      topic: 'Berhitung',
-      visual: '🍎🍎 + 🍎🍎🍎',
+      topic: 'Berhitung', visual: '🍎🍎 + 🍎🍎🍎',
       question: 'Ada 2 apel ditambah 3 apel. Jadi berapa?',
       spoken: 'Ada dua apel ditambah tiga apel. Jadi berapa?',
-      options: ['4', '5', '6'],
-      answer: '5',
+      options: ['4', '5', '6'], answer: '5',
       praise: 'Pintar sekali! 2 ditambah 3 sama dengan 5 apel!',
     },
     {
-      topic: 'Bahasa Mandarin',
-      visual: '👋🏮',
+      topic: 'Bahasa Mandarin', visual: '👋🏮',
       question: '“Nǐ hǎo” (你好) artinya apa ya?',
       spoken: 'Ni hao artinya apa ya?',
-      options: ['Terima kasih', 'Halo', 'Sampai jumpa'],
-      answer: 'Halo',
-      praise: 'Wah keren! Nǐ hǎo artinya Halo dalam bahasa Mandarin!',
+      options: ['Terima kasih', 'Halo', 'Sampai jumpa'], answer: 'Halo',
+      praise: 'Keren! Nǐ hǎo artinya Halo dalam bahasa Mandarin!',
     },
     {
-      topic: 'Tebak Hewan',
-      visual: '🥕👂',
+      topic: 'Tebak Hewan', visual: '🥕👂',
       question: 'Hewan apa yang telinganya panjang dan suka wortel?',
       spoken: 'Hewan apa yang telinganya panjang dan suka makan wortel?',
-      options: ['Kelinci', 'Gajah', 'Bebek'],
-      answer: 'Kelinci',
+      options: ['Kelinci', 'Gajah', 'Bebek'], answer: 'Kelinci',
       praise: 'Benar! Kelinci suka sekali makan wortel!',
     },
     {
-      topic: 'Membaca Suku Kata',
-      visual: '👕✨',
+      topic: 'Membaca Suku Kata', visual: '👕✨',
       question: 'Suku kata BA + JU dibaca...',
       spoken: 'Suku kata BA dan JU dibaca apa ya?',
-      options: ['Bola', 'Baju', 'Buku'],
-      answer: 'Baju',
-      praise: 'Luar biasa! BA + JU dibaca Baju! Kamu sudah siap ke Kota Botanica!',
+      options: ['Bola', 'Baju', 'Buku'], answer: 'Baju',
+      praise: 'Luar biasa! BA + JU dibaca Baju!',
     },
   ];
 
   let quizIdx = 0;
-  let quizSolved = new Set();
+  const quizSolved = new Set();
   let currentAnswered = false;
 
   const quizTopicEl = document.getElementById('quiz-topic');
@@ -860,57 +800,52 @@
     quizFeedbackEl.hidden = true;
     quizNextBtn.hidden = true;
     ninoStageCard.classList.remove('happy');
-    ninoQuizLine.textContent = '“Ayo pilih jawaban yang paling tepat, Pahlawan! Kalau salah boleh coba lagi kok!”';
+    ninoQuizLine.textContent = '“Ayo bantu aku pilih jawaban yang tepat! Kalau salah boleh coba lagi kok!”';
 
-    // Dots
     quizDotsEl.innerHTML = '';
-    QUIZ_QUESTIONS.forEach((_, idx) => {
+    QUIZ_QUESTIONS.forEach((_, i) => {
       const d = document.createElement('span');
-      d.className = 'q-dot' + (idx === quizIdx ? ' current' : '') + (quizSolved.has(idx) ? ' done' : '');
+      d.className = 'q-dot' + (i === quizIdx ? ' current' : '') + (quizSolved.has(i) ? ' done' : '');
       quizDotsEl.appendChild(d);
     });
 
-    // Options
     quizOptionsEl.innerHTML = '';
     q.options.forEach((opt) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quiz-opt';
       btn.textContent = opt;
-      btn.addEventListener('click', () => handleQuizPick(btn, opt, q));
+      btn.addEventListener('click', () => {
+        if (currentAnswered) return;
+        if (opt === q.answer) {
+          currentAnswered = true;
+          quizSolved.add(quizIdx);
+          btn.classList.add('is-correct');
+          quizFeedbackEl.hidden = false;
+          quizFeedbackEl.className = 'quiz-feedback-bar success';
+          quizFeedbackMsgEl.textContent = q.praise;
+          quizNextBtn.textContent = quizIdx === QUIZ_QUESTIONS.length - 1 ? 'Main Lagi ↻' : 'Soal Berikutnya →';
+          quizNextBtn.hidden = false;
+          ninoStageCard.classList.add('happy');
+          ninoQuizLine.textContent = `“${q.praise}”`;
+          sfx.playVictory();
+          awardCoins(15, 'Kuis Benar!', `quiz-${quizIdx}`, btn);
+          const dots = quizDotsEl.querySelectorAll('.q-dot');
+          if (dots[quizIdx]) dots[quizIdx].classList.add('done');
+        } else {
+          btn.classList.remove('is-wrong');
+          void btn.offsetWidth;
+          btn.classList.add('is-wrong');
+          quizFeedbackEl.hidden = false;
+          quizFeedbackEl.className = 'quiz-feedback-bar retry';
+          quizFeedbackMsgEl.textContent = 'Hampir tepat! Tidak apa-apa, ayo coba pilihan lain ya!';
+          quizNextBtn.hidden = true;
+          ninoQuizLine.textContent = '“Nggak ada game over di Superglen! Coba sekali lagi ya!”';
+          sfx.playGentleRetry();
+        }
+      });
       quizOptionsEl.appendChild(btn);
     });
-  }
-
-  function handleQuizPick(btn, opt, q) {
-    if (currentAnswered) return;
-    if (opt === q.answer) {
-      currentAnswered = true;
-      quizSolved.add(quizIdx);
-      btn.classList.add('is-correct');
-      quizFeedbackEl.hidden = false;
-      quizFeedbackEl.className = 'quiz-feedback-bar success';
-      quizFeedbackMsgEl.textContent = q.praise;
-      quizNextBtn.textContent = quizIdx === QUIZ_QUESTIONS.length - 1 ? 'Main Lagi ↻' : 'Soal Berikutnya →';
-      quizNextBtn.hidden = false;
-      ninoStageCard.classList.add('happy');
-      ninoQuizLine.textContent = `“${q.praise}”`;
-      sfx.playVictory();
-      awardCoins(15, 'Jawaban Kuis Benar!', `quiz-${quizIdx}`, btn);
-      // Update dot immediately
-      const dots = quizDotsEl.querySelectorAll('.q-dot');
-      if (dots[quizIdx]) dots[quizIdx].classList.add('done');
-    } else {
-      btn.classList.remove('is-wrong');
-      void btn.offsetWidth;
-      btn.classList.add('is-wrong');
-      quizFeedbackEl.hidden = false;
-      quizFeedbackEl.className = 'quiz-feedback-bar retry';
-      quizFeedbackMsgEl.textContent = 'Hampir tepat! Tidak apa-apa, ayo coba pilih jawaban lain ya!';
-      quizNextBtn.hidden = true;
-      ninoQuizLine.textContent = '“Tidak ada game over di Superglen! Coba lagi sekali lagi ya!”';
-      sfx.playGentleRetry();
-    }
   }
 
   quizNextBtn.addEventListener('click', () => {
@@ -920,82 +855,25 @@
   });
 
   quizSpeakBtn.addEventListener('click', () => {
-    const q = QUIZ_QUESTIONS[quizIdx];
     sfx.playPop();
-    speakIndonesian(q.spoken);
+    speakIndonesian(QUIZ_QUESTIONS[quizIdx].spoken);
     awardCoins(5, 'Mendengar Suara Nino', 'voice-quiz', quizSpeakBtn);
   });
 
   renderQuiz();
 
   /* ========================================================================
-     8. MINI-GAME: JINAKKAN 8 MUSUH KOTA BOTANICA!
+     10. SECTION 6B: JINAKKAN 8 MUSUH
      ======================================================================== */
   const ENEMIES = [
-    {
-      id: 'curut',
-      part: 'Part 1',
-      name: 'Curut Cemberut',
-      img: './assets/enemy-curut.webp',
-      wild: 'Mukanya selalu cemberut dan suka bikin ribut.',
-      calm: 'Akhirnya bisa tersenyum lebar dan tertawa!',
-    },
-    {
-      id: 'ular',
-      part: 'Part 1',
-      name: 'Ular Melar',
-      img: './assets/enemy-ular.webp',
-      wild: 'Badannya melar panjang menghalangi jalan kota.',
-      calm: 'Sekarang jadi jembatan seru buat teman-teman!',
-    },
-    {
-      id: 'elang',
-      part: 'Part 1',
-      name: 'Elang Belang',
-      img: './assets/enemy-elang.webp',
-      wild: 'Sayapnya dua warna, es dan api yang usil.',
-      calm: 'Terbang pelan, mengantar anak-anak pulang!',
-    },
-    {
-      id: 'gorila',
-      part: 'Part 1',
-      name: 'Gorilla Gembira',
-      img: './assets/enemy-gorila.webp',
-      wild: 'Kalau terlalu bersemangat, semua jadi berantakan.',
-      calm: 'Gembiranya sekarang bikin seisi kota ikut tertawa!',
-    },
-    {
-      id: 'tikus',
-      part: 'Part 1',
-      name: 'Tikus Rakus',
-      img: './assets/enemy-tikus.webp',
-      wild: 'Semua makanan di Pasar Botanica mau dihabiskan!',
-      calm: 'Sekarang mau berbagi makanan dengan seluruh warga!',
-    },
-    {
-      id: 'cheetah',
-      part: 'Part 2',
-      name: 'Cheetah Lincah',
-      img: './assets/enemy-cheetah.webp',
-      wild: 'Larinya secepat kilat di Padang Savana!',
-      calm: 'Sekarang jadi teman lomba lari yang sportif!',
-    },
-    {
-      id: 'jerapah',
-      part: 'Part 2',
-      name: 'Jerapah Serakah',
-      img: './assets/enemy-jerapah.webp',
-      wild: 'Semua buah di kebun mau dipetik sendiri.',
-      calm: 'Sekarang rajin memetik buah untuk dibagi-bagi!',
-    },
-    {
-      id: 'hiu',
-      part: 'Part 2',
-      name: 'Hiu Biru',
-      img: './assets/enemy-hiu.webp',
-      wild: 'Penguasa ombak yang usil di teluk pantai.',
-      calm: 'Sekarang jadi sahabat berenang di Pantai Botanica!',
-    },
+    { id: 'curut', part: 'Part 1', name: 'Curut Cemberut', img: './assets/enemy-curut.webp', wild: 'Mukanya selalu cemberut dan bikin ribut.', calm: 'Akhirnya bisa tersenyum lebar juga!' },
+    { id: 'ular', part: 'Part 1', name: 'Ular Melar', img: './assets/enemy-ular.webp', wild: 'Badannya melar panjang menghalangi jalan.', calm: 'Sekarang jadi jembatan seru buat teman!' },
+    { id: 'elang', part: 'Part 1', name: 'Elang Belang', img: './assets/enemy-elang.webp', wild: 'Sayapnya dua warna, es dan api yang usil.', calm: 'Terbang pelan, mengantar anak-anak pulang!' },
+    { id: 'gorila', part: 'Part 1', name: 'Gorilla Gembira', img: './assets/enemy-gorila.webp', wild: 'Kalau terlalu heboh, semua jadi berantakan.', calm: 'Gembiranya sekarang bikin semua tertawa!' },
+    { id: 'tikus', part: 'Part 1', name: 'Tikus Rakus', img: './assets/enemy-tikus.webp', wild: 'Semua makanan di pasar mau dihabiskan!', calm: 'Sekarang mau berbagi makanan dengan warga!' },
+    { id: 'cheetah', part: 'Part 2', name: 'Cheetah Lincah', img: './assets/enemy-cheetah.webp', wild: 'Larinya secepat kilat di Padang Savana!', calm: 'Sekarang jadi teman lomba lari yang seru!' },
+    { id: 'jerapah', part: 'Part 2', name: 'Jerapah Serakah', img: './assets/enemy-jerapah.webp', wild: 'Semua buah di kebun mau dipetik sendiri.', calm: 'Sekarang rajin memetik buah untuk dibagi!' },
+    { id: 'hiu', part: 'Part 2', name: 'Hiu Biru', img: './assets/enemy-hiu.webp', wild: 'Penguasa ombak yang usil di teluk pantai.', calm: 'Sekarang jadi sahabat berenang di pantai!' },
   ];
 
   const tamedSet = new Set();
@@ -1005,65 +883,57 @@
   const peaceBarWrap = document.getElementById('peace-bar-wrap');
   const peaceVictory = document.getElementById('peace-victory');
 
-  function updatePeaceMeter() {
-    const count = tamedSet.size;
-    const total = ENEMIES.length;
-    peaceCounter.textContent = count === total
-      ? '8 / 8 · Kota Botanica Damai! 🎉'
-      : `${count} / ${total} Dijinakkan`;
-    peaceFill.style.width = `${(count / total) * 100}%`;
-    peaceBarWrap.setAttribute('aria-valuenow', String(count));
-    peaceVictory.hidden = count !== total;
+  function updatePeace() {
+    const n = tamedSet.size;
+    peaceCounter.textContent = n === ENEMIES.length ? '8 / 8 · Botanica Damai! 🎉' : `${n} / ${ENEMIES.length} Dijinakkan`;
+    peaceFill.style.width = `${(n / ENEMIES.length) * 100}%`;
+    peaceBarWrap.setAttribute('aria-valuenow', String(n));
+    peaceVictory.hidden = n !== ENEMIES.length;
   }
 
-  ENEMIES.forEach((enemy) => {
+  ENEMIES.forEach((e) => {
     const card = document.createElement('article');
     card.className = 'enemy-card reveal';
     card.innerHTML = `
-      <span class="enemy-part-badge">${enemy.part}</span>
+      <span class="enemy-part-badge">${e.part}</span>
       <span class="enemy-heart-badge" aria-hidden="true">💛</span>
-      <div class="enemy-art">
-        <img src="${enemy.img}" alt="${enemy.name}">
-      </div>
-      <h3>${enemy.name}</h3>
-      <p class="enemy-line">${enemy.wild}</p>
+      <div class="enemy-art"><img src="${e.img}" alt="${e.name}"></div>
+      <h3>${e.name}</h3>
+      <p class="enemy-line">${e.wild}</p>
       <button type="button" class="tame-btn">✨ Jinakkan!</button>
     `;
-
-    const lineEl = card.querySelector('.enemy-line');
+    const line = card.querySelector('.enemy-line');
     const btn = card.querySelector('.tame-btn');
 
     btn.addEventListener('click', () => {
-      const nowTamed = !tamedSet.has(enemy.id);
-      if (nowTamed) {
-        tamedSet.add(enemy.id);
+      const tame = !tamedSet.has(e.id);
+      if (tame) {
+        tamedSet.add(e.id);
         card.classList.add('is-tamed');
-        lineEl.textContent = enemy.calm;
+        line.textContent = e.calm;
         btn.textContent = '✓ Sudah Jadi Teman';
         sfx.playTameSparkle();
-        awardCoins(10, `${enemy.name} Dijinakkan!`, `tame-${enemy.id}`, btn);
-
+        awardCoins(10, `${e.name} Jadi Teman!`, `tame-${e.id}`, btn);
         if (tamedSet.size === ENEMIES.length) {
           sfx.playVictory();
-          spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 55);
+          spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 50);
           awardCoins(30, 'Semua Musuh Damai! 🏆', 'tame-all');
         }
       } else {
-        tamedSet.delete(enemy.id);
+        tamedSet.delete(e.id);
         card.classList.remove('is-tamed');
-        lineEl.textContent = enemy.wild;
+        line.textContent = e.wild;
         btn.textContent = '✨ Jinakkan!';
         sfx.playPop();
       }
-      updatePeaceMeter();
+      updatePeace();
     });
-
     enemyGrid.appendChild(card);
     revealObserver.observe(card);
   });
 
   /* ========================================================================
-     9. LIVE "COBA NAMA SI KECIL" PERSONAL MAGIC PREVIEW
+     11. SECTION 7: LIVE CHILD NAME & VOICE PREVIEW
      ======================================================================== */
   const childNameInput = document.getElementById('child-name-input');
   const parentMsgInput = document.getElementById('parent-msg-input');
@@ -1072,95 +942,46 @@
   const previewEndingTitle = document.getElementById('preview-ending-title');
   const previewEndingMsg = document.getElementById('preview-ending-msg');
   const speakHeroNameBtn = document.getElementById('speak-hero-name-btn');
+  let parentRole = 'Ayah';
 
-  let currentParentRole = 'Ayah';
-
-  function sanitizeName(raw) {
-    const clean = (raw || '').trim();
-    if (!clean) return 'Raka';
-    return clean.charAt(0).toUpperCase() + clean.slice(1);
+  function cleanName(raw) {
+    const t = (raw || '').trim();
+    return t ? t.charAt(0).toUpperCase() + t.slice(1) : 'Raka';
   }
 
-  function updateNameMagic() {
-    const name = sanitizeName(childNameInput.value);
-    const msg = (parentMsgInput.value || '').trim() || 'bermimpilah dan berimajinasilah sepuas kamu.';
-    previewSuperName.textContent = `Super ${name}`;
-    previewEndingTitle.textContent = `Dari ${currentParentRole}, untuk ${name}.`;
-    previewEndingMsg.textContent = `${name}, ${msg}`;
+  function updateMagic() {
+    const n = cleanName(childNameInput.value);
+    const m = (parentMsgInput.value || '').trim() || 'bermimpilah dan berimajinasilah sepuas kamu.';
+    previewSuperName.textContent = `Super ${n}`;
+    previewEndingTitle.textContent = `Dari ${parentRole}, untuk ${n}.`;
+    previewEndingMsg.textContent = `${n}, ${m}`;
   }
 
-  childNameInput.addEventListener('input', updateNameMagic);
-  parentMsgInput.addEventListener('input', updateNameMagic);
-
-  rolePills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      currentParentRole = pill.dataset.role;
-      rolePills.forEach((p) => p.classList.toggle('active', p === pill));
-      sfx.playPop();
-      updateNameMagic();
-    });
-  });
+  childNameInput.addEventListener('input', updateMagic);
+  parentMsgInput.addEventListener('input', updateMagic);
+  rolePills.forEach((p) => p.addEventListener('click', () => {
+    parentRole = p.dataset.role;
+    rolePills.forEach((x) => x.classList.toggle('active', x === p));
+    sfx.playPop();
+    updateMagic();
+  }));
 
   speakHeroNameBtn.addEventListener('click', () => {
-    const name = sanitizeName(childNameInput.value);
+    const n = cleanName(childNameInput.value);
     sfx.playPop();
-    speakIndonesian(`Cepat ke pasar, Super ${name}! Warga Kota Botanica butuh bantuanmu!`);
-    awardCoins(10, `Nino Memanggil Super ${name}!`, 'name-magic-voice', speakHeroNameBtn);
+    speakIndonesian(`Cepat ke pasar, Super ${n}! Warga Kota Botanica butuh bantuanmu!`);
+    awardCoins(10, `Nino Memanggil Super ${n}!`, 'name-voice', speakHeroNameBtn);
   });
-
-  updateNameMagic();
-
-  /* ========================================================================
-     10. AUTHENTIC GLEN VIDEO PLAY/PAUSE TOGGLE
-     ======================================================================== */
-  const glenVideo = document.getElementById('glen-video');
-  const videoToggleBtn = document.getElementById('video-toggle-btn');
-
-  if (glenVideo && videoToggleBtn) {
-    videoToggleBtn.addEventListener('click', () => {
-      if (glenVideo.paused) {
-        glenVideo.play().catch(() => {});
-        videoToggleBtn.textContent = '⏸';
-      } else {
-        glenVideo.pause();
-        videoToggleBtn.textContent = '▶';
-      }
-      sfx.playPop();
-    });
-  }
+  updateMagic();
 
   /* ========================================================================
-     11. SAWERIA INTERACTIVE TREAT PICKER & LIVE DINDING PAHLAWAN
+     12. SECTION 8: SAWERIA TREAT PICKER & LIVE DINDING PAHLAWAN
      ======================================================================== */
   const TREATS = [
-    {
-      icon: '🍦',
-      price: 'Rp 15.000',
-      label: 'Es Krim Glen',
-      tier: 'Pendukung Es Krim Glen',
-      impact: '🍦 <strong>Dampaknya:</strong> Membantu biaya server harian supaya ratusan anak Indonesia bisa main lancar tanpa iklan!',
-    },
-    {
-      icon: '☕',
-      price: 'Rp 35.000',
-      label: 'Kopi Begadang Daddy',
-      tier: 'Pendukung Kopi Begadang',
-      impact: '☕ <strong>Dampaknya:</strong> Menemani Daddy mengembangkan fitur baru, kostum baru, dan memastikan game tetap mulus di semua HP!',
-    },
-    {
-      icon: '🎙️',
-      price: 'Rp 75.000',
-      label: 'Suara & Kuis Baru',
-      tier: 'Sponsor Suara Karakter',
-      impact: '🎙️ <strong>Dampaknya:</strong> Membantu menambah puluhan soal kuis pra-SD baru dan sulih suara Nino, Aara, dan teman-teman!',
-    },
-    {
-      icon: '🏰',
-      price: 'Rp 150.000',
-      label: 'Sponsor Chapter Baru',
-      tier: 'Sponsor Kota Botanica',
-      impact: '🏰 <strong>Dampaknya:</strong> Ikut mewujudkan peta petualangan baru, bos lucu baru, dan cerita seru di Part 2 & Part 3!',
-    },
+    { price: 'Rp 15.000', tier: 'Pendukung Es Krim Glen', impact: '🍦 <strong>Es Krim Glen:</strong> Bantu biaya server harian supaya anak-anak bisa main lancar tanpa iklan.' },
+    { price: 'Rp 35.000', tier: 'Pendukung Kopi Begadang', impact: '☕ <strong>Kopi Begadang Daddy:</strong> Menemani Daddy bikin fitur baru, kostum baru, dan menjaga game tetap lancar tanpa iklan.' },
+    { price: 'Rp 75.000', tier: 'Sponsor Suara Karakter', impact: '🎙️ <strong>Suara &amp; Kuis Baru:</strong> Bantu tambah soal kuis pra-SD baru dan suara karakter Nino, Aara, dan teman-teman.' },
+    { price: 'Rp 150.000', tier: 'Sponsor Kota Botanica', impact: '🏰 <strong>Sponsor Chapter Baru:</strong> Ikut mewujudkan peta petualangan baru dan bos lucu di chapter berikutnya!' },
   ];
 
   const treatBtns = document.querySelectorAll('.treat-btn');
@@ -1171,11 +992,9 @@
   const previewWallBtn = document.getElementById('preview-wall-btn');
   const plaqueNameEl = document.getElementById('plaque-name');
   const heroWallTrack = document.getElementById('hero-wall-track');
-
-  let selectedTreat = TREATS[1];
   let userWallName = '';
 
-  const BASE_HERO_WALL = [
+  const BASE_WALL = [
     'Keluarga Ayah & Bunda',
     'Sahabat Kota Botanica',
     'Pendukung Mimpi Anak',
@@ -1184,68 +1003,56 @@
     'Traktir Daddy & Glen',
   ];
 
-  function renderHeroWall() {
-    const names = [...BASE_HERO_WALL];
+  function renderWall() {
+    const list = [...BASE_WALL];
     if (userWallName) {
-      names.splice(1, 0, userWallName);
-      names.splice(5, 0, userWallName);
+      list.splice(1, 0, userWallName);
+      list.splice(5, 0, userWallName);
     }
-    // Duplicate list for seamless infinite CSS marquee
-    const fullList = [...names, ...names];
-    heroWallTrack.innerHTML = fullList
-      .map((name) => {
-        const isUser = userWallName && name === userWallName;
-        return `<span class="wall-chip ${isUser ? 'is-user-preview' : ''}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#D41E24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"></path></svg>
-          ${name.replace(/[<>&"]/g, '')}
-        </span>`;
-      })
-      .join('');
+    heroWallTrack.innerHTML = [...list, ...list].map((name) => {
+      const isUser = userWallName && name === userWallName;
+      return `<span class="wall-chip ${isUser ? 'is-user-preview' : ''}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#D41E24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"></path></svg>
+        ${name.replace(/[<>&"]/g, '')}
+      </span>`;
+    }).join('');
   }
 
-  function selectTreat(idx, withSound = true) {
-    selectedTreat = TREATS[idx];
-    treatBtns.forEach((b) => {
-      const isSel = Number(b.dataset.treat) === idx;
-      b.classList.toggle('selected', isSel);
-      b.setAttribute('aria-checked', String(isSel));
+  treatBtns.forEach((b) => b.addEventListener('click', () => {
+    const idx = Number(b.dataset.treat);
+    const t = TREATS[idx];
+    treatBtns.forEach((x) => {
+      const on = x === b;
+      x.classList.toggle('selected', on);
+      x.setAttribute('aria-checked', String(on));
     });
-    treatImpactEl.innerHTML = selectedTreat.impact;
-    plaqueTierEl.textContent = selectedTreat.tier;
-    saweriaMainCta.textContent = `♥ Traktir lewat Saweria (${selectedTreat.price})`;
-    if (withSound) sfx.playPop();
-  }
+    treatImpactEl.innerHTML = t.impact;
+    plaqueTierEl.textContent = t.tier;
+    saweriaMainCta.textContent = `♥ Traktir lewat Saweria (${t.price})`;
+    sfx.playPop();
+    const r = b.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 12, ['#FFC93C', '#FFFFFF', '#D41E24']);
+  }));
 
-  treatBtns.forEach((b) => b.addEventListener('click', () => selectTreat(Number(b.dataset.treat))));
-
-  function applyWallPreview() {
-    const clean = (donorNameInput.value || '').trim();
-    userWallName = clean || 'Keluarga Pahlawan';
+  function applyWall() {
+    userWallName = (donorNameInput.value || '').trim() || 'Keluarga Pahlawan';
     plaqueNameEl.textContent = userWallName;
-    renderHeroWall();
+    renderWall();
     sfx.playVictory();
-    awardCoins(20, 'Tampil di Dinding Pahlawan! ♥', 'hero-wall-preview', previewWallBtn);
+    awardCoins(20, 'Tampil di Dinding Pahlawan! ♥', 'wall-preview', previewWallBtn);
   }
 
   donorNameInput.addEventListener('input', () => {
-    const clean = (donorNameInput.value || '').trim();
-    plaqueNameEl.textContent = clean || 'Namamu bisa tampil di sini';
+    plaqueNameEl.textContent = (donorNameInput.value || '').trim() || 'Namamu bisa tampil di sini';
   });
-
-  donorNameInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      applyWallPreview();
-    }
-  });
-
-  previewWallBtn.addEventListener('click', applyWallPreview);
+  donorNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyWall(); } });
+  previewWallBtn.addEventListener('click', applyWall);
 
   saweriaMainCta.addEventListener('click', () => {
     sfx.playVictory();
-    const rect = saweriaMainCta.getBoundingClientRect();
-    spawnBurst(rect.left + rect.width / 2, rect.top, 36, ['#FFC93C', '#FFFFFF', '#FFE694', '#45B058']);
+    const r = saweriaMainCta.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top, 36, ['#FFC93C', '#FFFFFF', '#43AF56']);
   });
 
-  renderHeroWall();
+  renderWall();
 })();

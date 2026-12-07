@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#38B0FF">
-  <title>Superglen — Pahlawan Barongsai Super | Game Edukasi 3D Gratis untuk Anak</title>
-  <meta name="description" content="Game edukasi 3D gratis untuk anak 5–6 tahun. Jadi Superglen, pahlawan Barongsai dari Kota Botanica! Belajar berhitung, membaca, Inggris & Mandarin tanpa iklan, tanpa kekerasan, dibuat oleh seorang ayah untuk anaknya.">
-  <meta property="og:title" content="Superglen — Main Jadi Pahlawan, Pulang Bawa Ilmu">
-  <meta property="og:description" content="Game edukasi 3D gratis tanpa iklan untuk anak 5–6 tahun. Jelajahi Kota Botanica, jinakkan musuh jadi teman, dan dukung karya Daddy & Glen lewat Saweria.">
+  <meta name="theme-color" content="#32A8FF">
+  <title>Superglen — Pahlawan Barongsai Super | Game 3D Gratis untuk Anak</title>
+  <meta name="description" content="Berawal dari imajinasi seorang anak, dibuat malam demi malam oleh ayahnya. Game 3D gratis tanpa iklan untuk anak 5–6 tahun: terbang, jelajah Kota Botanica, sambil belajar berhitung, membaca, Inggris & Mandarin.">
+  <meta property="og:title" content="Superglen — Biarkan Si Kecil Jadi Pahlawan, Pulangnya Bawa Ilmu Baru">
+  <meta property="og:description" content="Game edukasi 3D gratis tanpa iklan untuk anak 5–6 tahun, dibuat seorang ayah untuk anaknya. Main langsung di browser HP & dukung lewat Saweria.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/webp" href="./assets/icon-superglen.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,54 +15,51 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="paper-texture">
+<body class="paper-bg">
   <a class="skip-link" href="#konten-utama">Lompat ke isi halaman</a>
 
-  <!-- Scroll Progress Rail -->
   <div class="scroll-rail" aria-hidden="true">
     <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
   </div>
 
-  <!-- Confetti & Coin Particle Overlay -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- Floating Hero Coin Toast -->
   <div class="coin-toast" id="coin-toast" role="status" aria-live="polite">
     <span class="coin-disc">G</span>
     <span id="coin-toast-text">+10 Koin Pahlawan!</span>
   </div>
 
   <!-- ======================================================================
-       STICKY HEADER & HERO COIN HUD
+       STICKY HEADER
        ====================================================================== -->
   <header class="site-header">
     <nav class="nav-shell" aria-label="Navigasi utama">
       <a class="brand" href="#mulai" id="nav-brand">
-        <img src="./assets/icon-superglen.webp" width="38" height="38" alt="Ikon Superglen">
+        <img src="./assets/icon-superglen.webp" width="34" height="34" alt="Ikon Superglen">
         <span class="brand-name">Superglen</span>
       </a>
 
       <div class="nav-links">
-        <a href="#aturan-ayah">Untuk Orang Tua</a>
-        <a href="#jelajah">Jelajah Kota</a>
+        <a href="#cerita">Kisah Kami</a>
+        <a href="#aturan-ayah">Aman untuk Anak</a>
+        <a href="#jelajah">Intip Game</a>
         <a href="#kuis">Coba Kuis</a>
         <a href="#musuh">Jinakkan Musuh</a>
-        <a href="#cerita">Cerita Ayah</a>
       </div>
 
       <div class="nav-tools">
-        <button type="button" class="coin-hud" id="coin-hud-btn" title="Koin Pahlawan yang kamu kumpulkan di halaman ini">
+        <button type="button" class="coin-hud" id="coin-hud-btn" title="Koin Pahlawan yang kamu kumpulkan">
           <span class="coin-disc">G</span>
           <span id="coin-count">0</span>
         </button>
 
-        <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true" aria-label="Suara efek aktif, klik untuk mematikan">
-          <svg id="sound-icon-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true" aria-label="Suara efek aktif, ketuk untuk mematikan">
+          <svg id="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <svg id="sound-icon-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <svg id="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="23" y1="9" x2="17" y2="15"></line>
             <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -70,11 +67,11 @@
         </button>
 
         <a class="btn btn-gold btn-sm" href="#dukung" id="nav-saweria-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#D41E24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#D41E24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path></svg>
           Saweria
         </a>
 
-        <a class="btn btn-red nav-play-btn" href="https://main.superglen.id" target="_blank" rel="noopener" data-play-link>
+        <a class="btn btn-red btn-sm nav-play-btn" href="https://main.superglen.id" target="_blank" rel="noopener" data-play-link>
           ▶ Main Gratis
         </a>
       </div>
@@ -83,262 +80,348 @@
 
   <main id="konten-utama">
     <!-- ====================================================================
-         SECTION 1: MULTI-LAYER PARALLAX HERO ("LANGIT KOTA BOTANICA")
+         SECTION 1: MULTI-LAYER PARALLAX HERO
          ==================================================================== -->
-    <section class="hero" id="mulai" aria-label="Pengantar Superglen">
-      <!-- Layer 0: Sun & Rotating Rays -->
-      <div class="sky-layer" data-parallax-x="-14" data-parallax-y="-10" data-scroll-speed="0.16" aria-hidden="true">
-        <div class="sun-orb">
-          <div class="sun-rays"></div>
-        </div>
+    <section class="hero" id="mulai" aria-label="Pembuka Superglen">
+      <div class="parallax-bg" data-px="-14" data-py="-10" data-scroll-y="0.16" aria-hidden="true">
+        <div class="sun-orb"><div class="sun-rays"></div></div>
       </div>
 
-      <!-- Layer 1: Floating Clouds -->
-      <div class="sky-layer" data-parallax-x="-26" data-parallax-y="-14" data-scroll-speed="0.28" aria-hidden="true">
-        <svg class="cloud-svg cloud-1" viewBox="0 0 300 110">
-          <path d="M40 94c-22 0-34-14-34-28s14-28 34-26c6-20 26-32 48-28 10-16 34-24 56-14 18-14 52-10 64 12 26-4 46 12 46 34 0 30-22 50-50 50z" fill="#FFFFFF" opacity="0.95"></path>
-        </svg>
-        <svg class="cloud-svg cloud-2" viewBox="0 0 300 110">
-          <path d="M40 94c-22 0-34-14-34-28s14-28 34-26c6-20 26-32 48-28 10-16 34-24 56-14 18-14 52-10 64 12 26-4 46 12 46 34 0 30-22 50-50 50z" fill="#FFFFFF" opacity="0.88"></path>
-        </svg>
-        <svg class="cloud-svg cloud-3" viewBox="0 0 300 110">
-          <path d="M40 94c-22 0-34-14-34-28s14-28 34-26c6-20 26-32 48-28 10-16 34-24 56-14 18-14 52-10 64 12 26-4 46 12 46 34 0 30-22 50-50 50z" fill="#FFFFFF" opacity="0.82"></path>
+      <div class="parallax-bg" data-px="-26" data-py="-14" data-scroll-y="0.28" aria-hidden="true">
+        <svg class="cloud-svg cloud-1" viewBox="0 0 300 110"><path d="M40 94c-22 0-34-14-34-28s14-28 34-26c6-20 26-32 48-28 10-16 34-24 56-14 18-14 52-10 64 12 26-4 46 12 46 34 0 30-22 50-50 50z" fill="#FFFFFF" opacity="0.95"></path></svg>
+        <svg class="cloud-svg cloud-2" viewBox="0 0 300 110"><path d="M40 94c-22 0-34-14-34-28s14-28 34-26c6-20 26-32 48-28 10-16 34-24 56-14 18-14 52-10 64 12 26-4 46 12 46 34 0 30-22 50-50 50z" fill="#FFFFFF" opacity="0.88"></path></svg>
+        <svg class="cloud-svg cloud-3" viewBox="0 0 300 110"><path d="M40 94c-22 0-34-14-34-28s14-28 34-26c6-20 26-32 48-28 10-16 34-24 56-14 18-14 52-10 64 12 26-4 46 12 46 34 0 30-22 50-50 50z" fill="#FFFFFF" opacity="0.82"></path></svg>
+      </div>
+
+      <div class="hero-hills" data-px="-10" data-py="-4" data-scroll-y="0.1" aria-hidden="true">
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+          <path d="M0 150 C170 60 330 65 500 130 C670 185 840 50 1040 100 C1210 145 1340 80 1440 115 L1440 200 L0 200 Z" fill="#6EC978" opacity="0.6"></path>
+          <path d="M0 175 C230 110 420 170 650 125 C900 75 1120 165 1440 130 L1440 200 L0 200 Z" fill="#54BC65" opacity="0.85"></path>
         </svg>
       </div>
 
-      <!-- Layer 2: Distant Botanica Green Hills -->
-      <div class="botanica-horizon" data-parallax-x="-10" data-parallax-y="-4" data-scroll-speed="0.1" aria-hidden="true">
-        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
-          <path d="M0 160 C160 65 320 70 490 135 C650 190 830 55 1030 105 C1210 150 1330 85 1440 120 L1440 220 L0 220 Z" fill="#6EC978" opacity="0.58"></path>
-          <path d="M0 185 C220 115 410 175 640 130 C890 80 1110 170 1440 135 L1440 220 L0 220 Z" fill="#58BE68" opacity="0.8"></path>
-        </svg>
-      </div>
-
-      <div class="wrap hero-inner">
+      <div class="wrap hero-inner grid-safe">
         <div class="hero-copy">
-          <p class="hero-kicker">Game Edukasi 3D Gratis · Usia 5–6 Tahun · Langsung di Browser</p>
+          <p class="hero-kicker">Game 3D Gratis · Untuk Anak 5–6 Tahun · Langsung di Browser</p>
           <h1>
-            Main jadi pahlawan,<br>
-            <span class="hero-highlight">pulang bawa ilmu.</span>
+            Biarkan si kecil jadi pahlawan,<br>
+            <span class="hero-highlight">pulangnya bawa ilmu.</span>
           </h1>
           <p class="hero-desc">
-            Ajak si kecil menjadi <strong>Superglen</strong>, pahlawan Barongsai cilik dari Kota Botanica.
-            Terbang pakai roket, naik sepeda, jinakkan musuh jadi teman, sambil belajar <strong>berhitung, membaca, bahasa Inggris &amp; Mandarin</strong>.
+            Pakai kostum Barongsai, nyalakan roket, dan bantu warga Kota Botanica. Di tengah serunya bermain, anak ikut belajar <strong>berhitung, membaca, bahasa Inggris &amp; Mandarin</strong> tanpa terasa disuruh.
           </p>
 
           <div class="hero-actions">
             <a class="btn btn-red btn-lg btn-pulse" href="https://main.superglen.id" target="_blank" rel="noopener" id="hero-play-btn" data-play-link>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>
               Main Gratis Sekarang
             </a>
-            <a class="btn btn-cream btn-lg" href="#kuis" id="hero-try-btn">
-              Coba Kuis Bareng Anak
+            <a class="btn btn-cream btn-lg" href="#cerita" id="hero-story-btn">
+              Baca Kisah Daddy &amp; Glen ↓
             </a>
           </div>
 
-          <div class="hero-trust-row" aria-label="Jaminan keamanan orang tua">
+          <div class="hero-trust-row" aria-label="Jaminan keamanan untuk orang tua">
             <span class="trust-chip">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               100% Gratis
             </span>
             <span class="trust-chip">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               Tanpa Iklan &amp; Chat
             </span>
             <span class="trust-chip">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               Tanpa Beli-Beli
             </span>
             <span class="trust-chip">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               Tanpa Install
             </span>
           </div>
         </div>
 
-        <!-- Interactive 3D Parallax Stage -->
-        <div class="hero-stage" id="hero-stage">
-          <div class="stage-glow" aria-hidden="true"></div>
-          <div class="stage-bubble" id="stage-bubble" role="status" aria-live="polite">Halo Pahlawan! Ketuk aku untuk terbang!</div>
-
-          <!-- Nino Parallax Layer -->
-          <div class="parallax-item hero-nino-wrap" id="stage-nino" data-parallax-x="28" data-parallax-y="14" data-scroll-speed="-0.08" role="button" tabindex="0" aria-label="Sapa Nino">
-            <img class="hero-nino-img" src="./assets/char-nino.webp" alt="Nino, sahabat AI Superglen">
+        <!-- Zero-Overlap Interactive Character Stage -->
+        <div class="hero-stage-col">
+          <div class="stage-bubble" id="stage-bubble" role="status" aria-live="polite">
+            Ketuk Superglen, Nino, atau Aara untuk main! ✨
           </div>
 
-          <!-- Aara Parallax Layer -->
-          <div class="parallax-item hero-aara-wrap" id="stage-aara" data-parallax-x="24" data-parallax-y="10" data-scroll-speed="-0.06" role="button" tabindex="0" aria-label="Sapa Aara">
-            <img class="hero-aara-img" src="./assets/char-aara.webp" alt="Aara, teman sekolah Superglen">
-          </div>
+          <div class="hero-stage" id="hero-stage">
+            <div class="stage-glow" aria-hidden="true"></div>
 
-          <!-- Superglen Front Hero Parallax Layer -->
-          <div class="hero-glen-wrap" id="stage-glen" data-parallax-x="16" data-parallax-y="18" data-scroll-speed="-0.14" role="button" tabindex="0" aria-label="Ketuk Superglen untuk menyalakan roket">
-            <img class="hero-glen-img" src="./assets/hero-superglen.webp" alt="Superglen memakai kostum Barongsai merah emas">
-            <div class="rocket-flames" aria-hidden="true">
-              <div class="flame"></div>
-              <div class="flame"></div>
+            <div class="char-layer hero-nino-wrap" id="stage-nino" data-px="24" data-py="10" data-scroll-y="0.09" role="button" tabindex="0" aria-label="Sapa Nino">
+              <img class="hero-nino-img" src="./assets/char-nino.webp" alt="Nino, sahabat AI Superglen">
+            </div>
+
+            <div class="char-layer hero-aara-wrap" id="stage-aara" data-px="20" data-py="8" data-scroll-y="0.08" role="button" tabindex="0" aria-label="Sapa Aara">
+              <img class="hero-aara-img" src="./assets/char-aara.webp" alt="Aara, teman sekolah Superglen">
+            </div>
+
+            <div class="hero-glen-wrap" id="stage-glen" data-px="14" data-py="10" data-scroll-y="0.03" role="button" tabindex="0" aria-label="Ketuk Superglen untuk terbang">
+              <img class="hero-glen-img" src="./assets/hero-superglen.webp" alt="Superglen memakai kostum Barongsai merah emas">
+              <div class="rocket-flames" aria-hidden="true">
+                <div class="flame"></div>
+                <div class="flame"></div>
+              </div>
             </div>
           </div>
 
-          <div class="stage-controls">
-            <button type="button" class="rocket-trigger" id="rocket-btn">
-              🚀 Nyalakan Roket Superglen!
-            </button>
-          </div>
+          <button type="button" class="rocket-trigger" id="rocket-btn">
+            🚀 Nyalakan Roket Superglen!
+          </button>
         </div>
       </div>
 
-      <!-- Foreground Meadow Wave & Quick Saweria Strip -->
       <div class="hero-meadow">
-        <svg class="meadow-wave" viewBox="0 0 1440 55" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 32 C240 4 460 6 720 28 C980 50 1220 12 1440 24 L1440 55 L0 55 Z" fill="#45B058"></path>
-        </svg>
         <div class="wrap meadow-strip">
-          <div class="meadow-stat-group">
-            <span class="meadow-stat"><strong>4</strong> Area Kota Botanica</span>
-            <span class="meadow-stat"><strong>8</strong> Bos Lucu untuk Dijinakkan</span>
+          <div class="meadow-stats">
+            <span class="meadow-stat"><strong>4</strong> Sudut Kota Botanica</span>
+            <span class="meadow-stat"><strong>8</strong> Bos Lucu Jadi Teman</span>
             <span class="meadow-stat"><strong>5</strong> Topik Belajar Pra-SD</span>
           </div>
           <a class="meadow-saweria-pill" href="#dukung" id="meadow-saweria-btn">
-            <span>Suka karya Daddy &amp; Glen?</span>
-            <span class="badge-gold">♥ Traktir via Saweria</span>
+            <span>Dukung karya ayah &amp; anak ini</span>
+            <span class="badge-gold">♥ Saweria</span>
           </a>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SECTION 2: ATURAN SEORANG AYAH (PARENT PEACE OF MIND)
+         SECTION 2: KISAH DADDY & GLEN (LANGSUNG DI SECTION 2!)
          ==================================================================== -->
-    <section class="trust-section" id="aturan-ayah" aria-labelledby="aturan-title">
-      <div class="wrap">
-        <div class="trust-header reveal">
-          <div>
-            <p class="eyebrow">Tenang untuk Ayah &amp; Bunda</p>
-            <h2 class="section-title" id="aturan-title">Dibuat dengan aturan seorang ayah.</h2>
-            <p class="section-lead">
-              Kami tahu betapa khawatirnya orang tua saat memberi HP ke anak. Superglen dirancang sejak baris pertama agar <strong>aman dimainkan sendiri atau bareng orang tua</strong>.
-            </p>
+    <section class="story-section" id="cerita" aria-labelledby="cerita-title">
+      <div class="story-parallax-word" data-scroll-x="-0.22" aria-hidden="true">DADDY &amp; GLEN · BOTANICA</div>
+      <div class="story-lantern lantern-left" data-scroll-y="-0.18" aria-hidden="true">🏮</div>
+      <div class="story-lantern lantern-right" data-scroll-y="0.16" aria-hidden="true">✨</div>
+
+      <div class="wrap story-grid grid-safe">
+        <div class="story-copy reveal">
+          <p class="eyebrow">Kisah Nyata di Balik Game Ini</p>
+          <h2 id="cerita-title">Bukan buatan studio besar. <span>Lahir dari cerita sebelum tidur.</span></h2>
+
+          <p>
+            Glen suka sekali barongsai. Hampir setiap hari ia bercerita tentang pahlawan cilik berkostum barongsai merah yang bisa terbang menolong seisi kota.
+          </p>
+
+          <!-- Interactive 3-Beat Story Stepper -->
+          <div class="story-beats" role="tablist" aria-label="Perjalanan membuat Superglen">
+            <button type="button" class="beat-btn active" role="tab" aria-selected="true" data-beat="0">
+              <span class="beat-num">BABAK 1</span>
+              <strong>Ayah Bukan Programmer</strong>
+            </button>
+            <button type="button" class="beat-btn" role="tab" aria-selected="false" data-beat="1">
+              <span class="beat-num">BABAK 2</span>
+              <strong>Glen Penguji Pertama</strong>
+            </button>
+            <button type="button" class="beat-btn" role="tab" aria-selected="false" data-beat="2">
+              <span class="beat-num">BABAK 3</span>
+              <strong>Gratis untuk Semua</strong>
+            </button>
           </div>
 
-          <div class="parent-spec-card" aria-label="Ringkasan untuk orang tua">
-            <div class="spec-item">
+          <div class="story-beat-panel" id="story-beat-panel" aria-live="polite">
+            Saya bukan programmer. Tapi saya ingin Glen tumbuh dengan satu keyakinan: <strong>imajinasi anak itu berharga dan layak diwujudkan.</strong> Jadi malam demi malam setelah Glen tidur, saya belajar membangun dunianya pelan-pelan dibantu AI.
+          </div>
+
+          <blockquote class="story-quote">
+            “Mimpi seorang anak layak dianggap serius.”
+          </blockquote>
+
+          <div class="signature-row">
+            <span class="signature-hand">— Daddy &amp; Glen</span>
+            <div class="social-pills" aria-label="Ikuti perjalanan Daddy dan Glen">
+              <a class="social-pill" href="https://tiktok.com" target="_blank" rel="noopener" data-social="tiktok">TikTok</a>
+              <a class="social-pill" href="https://instagram.com" target="_blank" rel="noopener" data-social="instagram">Instagram</a>
+              <a class="social-pill" href="https://threads.net" target="_blank" rel="noopener" data-social="threads">Threads</a>
+              <a class="social-pill" href="https://x.com" target="_blank" rel="noopener" data-social="x">X</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrapbook Deck: Video First on Mobile Swipe, Staggered Parallax on Desktop -->
+        <div class="story-media-col reveal">
+          <div class="scrapbook-deck" id="scrapbook-deck">
+            <figure class="polaroid" data-desktop-parallax="-0.06">
+              <div class="polaroid-media">
+                <video id="glen-video" src="./assets/video-glen-dance.mp4" autoplay muted loop playsinline aria-label="Glen berkostum barongsai menari di depan TV yang menampilkan game Superglen"></video>
+                <span class="video-tag">VIDEO ASLI</span>
+                <button type="button" class="video-toggle-btn" id="video-toggle-btn" aria-label="Jeda atau putar video Glen">⏸</button>
+              </div>
+              <figcaption>Superglen di TV &amp; di ruang tamu!</figcaption>
+            </figure>
+
+            <figure class="polaroid" data-desktop-parallax="0.06">
+              <div class="polaroid-media">
+                <img src="./assets/photo-glen-barongsai.webp" alt="Glen kecil memakai kepala barongsai merah">
+              </div>
+              <figcaption>Dari kecil sudah cinta barongsai</figcaption>
+            </figure>
+
+            <figure class="polaroid" data-desktop-parallax="-0.04">
+              <div class="polaroid-media">
+                <img src="./assets/photo-glen-bahu.webp" alt="Glen di bahu Daddy menonton barongsai">
+              </div>
+              <figcaption>Nonton barongsai di bahu Daddy</figcaption>
+            </figure>
+
+            <figure class="polaroid" data-desktop-parallax="0.05">
+              <div class="polaroid-media">
+                <img src="./assets/photo-batik-kembar.webp" alt="Glen di bahu Daddy memakai batik kembar">
+              </div>
+              <figcaption>Partner kerja terbaik sepanjang masa</figcaption>
+            </figure>
+          </div>
+          <p class="swipe-hint">← Geser ke samping untuk lihat foto Glen &amp; Daddy lainnya →</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Scroll-Linked Parallax Ribbon -->
+    <div class="kinetic-band" aria-hidden="true">
+      <div class="kinetic-track" data-scroll-x="-0.28">
+        <span>TANPA IKLAN</span>
+        <span>TANPA CHAT ASING</span>
+        <span>TANPA BELI-BELI</span>
+        <span>TANPA GAME OVER</span>
+        <span>MUSUH DIJINAKKAN</span>
+        <span>BELAJAR SAMBIL MAIN</span>
+        <span>TANPA IKLAN</span>
+        <span>TANPA CHAT ASING</span>
+        <span>TANPA BELI-BELI</span>
+        <span>TANPA GAME OVER</span>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 3: ATURAN SEORANG AYAH (INTERACTIVE TAP-TO-VERIFY CARDS)
+         ==================================================================== -->
+    <section class="trust-section" id="aturan-ayah" aria-labelledby="aturan-title">
+      <div class="floating-deco" style="top:30px;right:4%" data-scroll-y="0.14" aria-hidden="true">🛡️</div>
+      <div class="floating-deco" style="bottom:20px;left:2%" data-scroll-y="-0.12" aria-hidden="true">⭐</div>
+
+      <div class="wrap">
+        <div class="trust-head reveal">
+          <div>
+            <p class="eyebrow">Tenang untuk Ayah &amp; Bunda</p>
+            <h2 class="section-title" id="aturan-title">Karena dibuat untuk anak sendiri, ini 4 aturan wajibnya.</h2>
+            <p class="section-lead">Ketuk tiap kartu untuk melihat bagaimana kami menjaga layar si kecil tetap aman dan mendidik.</p>
+          </div>
+
+          <div class="spec-bar" aria-label="Spesifikasi cepat">
+            <div class="spec-cell">
               <span class="spec-label">Usia Ideal</span>
-              <span class="spec-val">5 – 6 Tahun</span>
+              <span class="spec-val">5–6 Tahun</span>
             </div>
-            <div class="spec-item">
+            <div class="spec-cell">
               <span class="spec-label">Perangkat</span>
-              <span class="spec-val">HP, iPad &amp; PC</span>
+              <span class="spec-val">HP · iPad · PC</span>
             </div>
-            <div class="spec-item">
-              <span class="spec-label">Biaya &amp; Iklan</span>
-              <span class="spec-val">Rp 0 · 0 Iklan</span>
+            <div class="spec-cell">
+              <span class="spec-label">Biaya</span>
+              <span class="spec-val">Gratis Total</span>
             </div>
           </div>
         </div>
 
         <div class="rules-grid">
-          <article class="rule-card reveal">
-            <div class="rule-icon red" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line></svg>
+          <button type="button" class="rule-card reveal" data-rule>
+            <div class="rule-top">
+              <div class="rule-icon red" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line></svg>
+              </div>
+              <span class="rule-tap-badge">Ketuk info</span>
             </div>
-            <h3>Tanpa Iklan, Tanpa Chat, Tanpa Akun</h3>
-            <p>Tidak ada iklan tiba-tiba yang salah diklik, tidak ada chat orang asing, dan tidak ada data pribadi anak yang dikumpulkan.</p>
-          </article>
+            <h3>Nol Iklan, Nol Chat, Nol Akun</h3>
+            <p>Anak tidak akan salah klik iklan aneh, tidak bisa di-chat orang asing, dan tidak perlu daftar akun.</p>
+            <div class="rule-proof" hidden>✓ Langsung buka link di browser HP, tanpa data pribadi anak yang disimpan.</div>
+          </button>
 
-          <article class="rule-card reveal">
-            <div class="rule-icon blue" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <button type="button" class="rule-card reveal" data-rule>
+            <div class="rule-top">
+              <div class="rule-icon blue" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </div>
+              <span class="rule-tap-badge">Ketuk info</span>
             </div>
-            <h3>Belajar Tanpa Terasa Disuruh</h3>
-            <p>Soal berhitung, membaca, Inggris, Mandarin, dan suara hewan muncul sebagai bagian petualangan — lengkap dibacakan dengan suara.</p>
-          </article>
+            <h3>Belajar yang Ditunggu Anak</h3>
+            <p>Kuis berhitung, membaca, Inggris &amp; Mandarin hadir sebagai kunci misi — lengkap dibacakan dengan suara.</p>
+            <div class="rule-proof" hidden>✓ Anak yang belum lancar membaca tetap bisa ikut berkat panduan suara Nino!</div>
+          </button>
 
-          <article class="rule-card reveal">
-            <div class="rule-icon gold" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+          <button type="button" class="rule-card reveal" data-rule>
+            <div class="rule-top">
+              <div class="rule-icon gold" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+              </div>
+              <span class="rule-tap-badge">Ketuk info</span>
             </div>
             <h3>Tidak Ada Game Over</h3>
-            <p>Salah jawab atau jatuh saat melompat? Superglen langsung bangkit dan mencoba lagi. Anak belajar berani mencoba tanpa frustrasi.</p>
-          </article>
+            <p>Jatuh atau salah jawab? Superglen langsung bangkit di dekat situ. Tidak bikin anak rewel atau kesal.</p>
+            <div class="rule-proof" hidden>✓ Melatih anak berani mencoba lagi tanpa takut gagal atau dimarahi layar.</div>
+          </button>
 
-          <article class="rule-card reveal">
-            <div class="rule-icon green" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path></svg>
+          <button type="button" class="rule-card reveal" data-rule>
+            <div class="rule-top">
+              <div class="rule-icon green" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path></svg>
+              </div>
+              <span class="rule-tap-badge">Ketuk info</span>
             </div>
-            <h3>Musuh Dijinakkan, Jadi Teman</h3>
-            <p>Nol adegan berdarah. Setiap musuh yang usil diajak berdamai, minta maaf, atau kabur dengan gaya lucu hingga kota kembali rukun.</p>
-          </article>
+            <h3>Musuh Dijinakkan, Bukan Disakiti</h3>
+            <p>Tidak ada darah atau kekerasan. Musuh yang nakal diajak sadar, minta maaf, lalu jadi teman.</p>
+            <div class="rule-proof" hidden>✓ Coba langsung mini-game menjinakkan 8 musuh di bawah nanti!</div>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SECTION 3: INTERACTIVE KOTA BOTANICA EXPLORER & COSTUME STUDIO
+         SECTION 4: COMPACT SWIPEABLE BOTANICA DECK + STUDIO 4 KOSTUM
          ==================================================================== -->
     <section class="explorer-section" id="jelajah" aria-labelledby="jelajah-title">
-      <div class="parallax-word-track" id="parallax-words" aria-hidden="true">TERBANG · SEPEDA · SKATEBOARD · KUIS · BOTANICA</div>
+      <div class="explorer-parallax-word" data-scroll-x="0.22" aria-hidden="true">TERBANG · SEPEDA · SKATEBOARD · BOTANICA</div>
 
       <div class="wrap">
-        <div class="reveal">
-          <p class="eyebrow">Intip Isi Gamenya</p>
-          <h2 class="section-title" id="jelajah-title">Satu kota penuh kejutan untuk dijelajahi.</h2>
-          <p class="section-lead">Klik aktivitas atau sudut Kota Botanica di bawah ini untuk melihat langsung cuplikan asli dari dalam game 3D Superglen!</p>
+        <div class="explorer-header reveal">
+          <div>
+            <p class="eyebrow">Intip Serunya Kota Botanica</p>
+            <h2 class="section-title" id="jelajah-title">Apa saja yang bikin anak betah main?</h2>
+            <p class="section-lead">Ketuk tombol cepat atau geser kartu ke samping — langsung lihat cuplikan asli 3D-nya dan bunyikan efeknya!</p>
+          </div>
+          <div class="deck-controls">
+            <button type="button" class="deck-arrow" id="deck-prev" aria-label="Kartu sebelumnya">←</button>
+            <button type="button" class="deck-arrow" id="deck-next" aria-label="Kartu berikutnya">→</button>
+          </div>
         </div>
 
-        <div class="explorer-layout">
-          <!-- Interactive Console Screen -->
-          <div class="console-frame reveal">
-            <div class="console-topbar">
-              <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="console-badge" id="console-badge">Aksi Favorit Anak</span>
-            </div>
+        <!-- Compact Horizontal Jump Pills right above the cards -->
+        <div class="feature-pills-bar" id="feature-pills-bar" role="tablist" aria-label="Lompat ke fitur game">
+          <!-- Populated by app.js -->
+        </div>
 
-            <div class="console-screen" id="console-screen">
-              <img id="console-img" src="./assets/feat-fly.webp" alt="Superglen terbang dengan roket di atas Kota Botanica">
-              <button type="button" class="console-sfx-btn" id="console-sfx-btn">
-                🔊 Bunyikan Efek!
-              </button>
-            </div>
-
-            <div class="console-caption">
-              <div>
-                <h3 id="console-title">Terbang dengan Roket</h3>
-                <p id="console-desc">Roket menyala dan Superglen melesat di atas Kota Botanica. Momen yang selalu bikin anak teriak kegirangan!</p>
-              </div>
-              <a class="btn btn-gold btn-sm" href="https://main.superglen.id" target="_blank" rel="noopener" data-play-link>Coba di Game →</a>
-            </div>
-          </div>
-
-          <!-- Activity & Location Switcher -->
-          <div class="activity-picker reveal">
-            <div class="picker-tabs" role="tablist" aria-label="Kategori cuplikan game">
-              <button type="button" class="picker-tab" role="tab" aria-selected="true" id="tab-aksi" data-tab="aksi">Aksi Seru (7)</button>
-              <button type="button" class="picker-tab" role="tab" aria-selected="false" id="tab-kota" data-tab="kota">Sudut Botanica (4)</button>
-            </div>
-
-            <div class="activity-grid" id="activity-grid" role="tabpanel" aria-labelledby="tab-aksi">
-              <!-- Populated by app.js -->
-            </div>
-          </div>
+        <!-- Self-Contained Interactive Horizontal Snap Deck -->
+        <div class="feature-deck" id="feature-deck" aria-label="Galeri fitur Superglen">
+          <!-- Populated by app.js -->
         </div>
 
         <!-- Interactive 4-Costume Spotlight Studio -->
-        <div class="costume-studio reveal">
+        <div class="costume-studio grid-safe reveal">
           <div class="costume-viewport" aria-label="Pilihan 4 kostum Superglen">
-            <img class="costume-strip-img" src="./assets/feat-costumes.webp" alt="Empat kostum Superglen: Merah Klasik, Emas, Merah Putih, dan Hologram">
+            <img src="./assets/feat-costumes.webp" alt="Empat kostum Superglen: Merah Klasik, Emas, Merah Putih, dan Hologram">
             <div class="costume-hotspots" id="costume-hotspots">
-              <button type="button" class="costume-slot selected" data-costume="0" aria-label="Pilih Kostum Merah Klasik"><span class="slot-pill">Merah Klasik</span></button>
-              <button type="button" class="costume-slot" data-costume="1" aria-label="Pilih Kostum Emas Berkilau"><span class="slot-pill">Emas Berkilau</span></button>
-              <button type="button" class="costume-slot" data-costume="2" aria-label="Pilih Kostum Merah Putih"><span class="slot-pill">Merah Putih</span></button>
-              <button type="button" class="costume-slot" data-costume="3" aria-label="Pilih Kostum Hologram"><span class="slot-pill">Hologram</span></button>
+              <button type="button" class="costume-slot selected" data-costume="0" aria-label="Merah Klasik"></button>
+              <button type="button" class="costume-slot" data-costume="1" aria-label="Emas Berkilau"></button>
+              <button type="button" class="costume-slot" data-costume="2" aria-label="Merah Putih"></button>
+              <button type="button" class="costume-slot" data-costume="3" aria-label="Hologram Neon"></button>
             </div>
           </div>
 
-          <div class="costume-controls">
-            <p class="eyebrow" style="margin-bottom:0">Lemari Kostum Superglen</p>
-            <h3 id="costume-name" style="font-size:clamp(26px,3vw,34px)">Merah Klasik</h3>
-            <p id="costume-desc" style="margin:0;font-weight:700;color:var(--ink-soft)">Kostum Barongsai pertama hasil imajinasi Glen — ikonik, hangat, dan siap terbang menjaga Botanica!</p>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <p class="eyebrow" style="margin-bottom:0">4 Kostum Keren di Dalam Game</p>
+            <h3 id="costume-name" style="font-size:clamp(24px,3vw,32px)">Merah Klasik</h3>
+            <p id="costume-desc" style="margin:0;font-weight:700;color:var(--ink-soft);font-size:15px">Kostum Barongsai pertama dari imajinasi Glen — gagah, hangat, dan siap terbang menjaga kota!</p>
 
             <div class="costume-pills" id="costume-pills">
               <button type="button" class="costume-pick-btn selected" data-costume="0"><span class="swatch" style="background:#D41E24"></span>Merah Klasik</button>
@@ -349,7 +432,7 @@
 
             <div class="costume-free-note">
               <span>✓</span>
-              <span>Semua kostum ditukar pakai Koin hasil bermain &amp; jawab kuis — <strong>tanpa top-up / uang asli!</strong></span>
+              <span>Semua kostum dibuka pakai Koin hasil bermain &amp; jawab kuis — <strong>Rp 0, tanpa top-up!</strong></span>
             </div>
           </div>
         </div>
@@ -357,22 +440,27 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 4: KUIS BARENG SI KECIL (WITH INDONESIAN VOICE!)
+         SECTION 5: COBA KUIS BARENG SI KECIL (PARALLAX FLOATING EDU BADGES)
          ==================================================================== -->
     <section class="quiz-section" id="kuis" aria-labelledby="kuis-title">
-      <div class="wrap quiz-shell">
-        <div class="quiz-mascot-col reveal">
+      <div class="edu-floater" style="top:32px;left:4%" data-scroll-y="-0.18" aria-hidden="true">ABC</div>
+      <div class="edu-floater" style="top:44px;right:6%" data-scroll-y="0.16" aria-hidden="true">1+2=3</div>
+      <div class="edu-floater" style="bottom:36px;left:8%" data-scroll-y="0.14" aria-hidden="true">你好</div>
+      <div class="edu-floater" style="bottom:40px;right:8%" data-scroll-y="-0.15" aria-hidden="true">🎵</div>
+
+      <div class="wrap quiz-shell grid-safe">
+        <div class="reveal">
           <p class="eyebrow">Coba Langsung Sekarang</p>
-          <h2 class="section-title" id="kuis-title">Mainkan 1 kuis bareng si kecil!</h2>
+          <h2 class="section-title" id="kuis-title">Panggil si kecil, coba 1 soal bareng yuk!</h2>
           <p class="section-lead">
-            Lihat bagaimana anak menjawab dengan gembira karena ingin membantu Superglen. Klik <strong>Bacakan Soal</strong> untuk mendengar suara panduan — cocok untuk anak yang belum lancar membaca.
+            Begini serunya kuis di tengah petualangan Superglen. Ketuk <strong>🔊 Bacakan Soal</strong> supaya anak bisa langsung dengar tanpa harus sudah lancar membaca.
           </p>
 
           <div class="nino-stage-card" id="nino-stage-card">
             <img src="./assets/char-nino.webp" alt="Nino menyemangati">
             <div class="nino-speech">
               <strong>Nino berkata:</strong>
-              <span id="nino-quiz-line">"Ayo pilih jawaban yang paling tepat, Pahlawan! Kalau salah boleh coba lagi kok!"</span>
+              <span id="nino-quiz-line">“Ayo bantu aku pilih jawaban yang tepat! Kalau salah boleh coba lagi kok!”</span>
             </div>
           </div>
         </div>
@@ -385,15 +473,11 @@
 
           <div class="quiz-prompt-box">
             <span class="quiz-visual" id="quiz-visual" aria-hidden="true">🐱</span>
-            <p class="quiz-question-text" id="quiz-question">Apa bahasa Inggrisnya kucing?</p>
-            <button type="button" class="speak-btn" id="quiz-speak-btn">
-              🔊 Bacakan Soal
-            </button>
+            <p class="quiz-question-text" id="quiz-question">Apa bahasa Inggrisnya “kucing”?</p>
+            <button type="button" class="speak-btn" id="quiz-speak-btn">🔊 Bacakan Soal</button>
           </div>
 
-          <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question">
-            <!-- Populated by app.js -->
-          </div>
+          <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
 
           <div class="quiz-feedback-bar" id="quiz-feedback" role="status" aria-live="polite" hidden>
             <span id="quiz-feedback-msg"></span>
@@ -404,59 +488,66 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 5A: KENALAN DENGAN TIM PAHLAWAN
+         SECTION 6A: KENALAN DENGAN TIM SUPERGLEN (ZERO-OVERLAP FRAMED CARDS)
          ==================================================================== -->
     <section class="team-strip" id="tim" aria-labelledby="tim-title">
       <div class="wrap">
-        <div style="text-align:center;max-width:620px;margin-inline:auto" class="reveal">
-          <p class="eyebrow" style="justify-content:center;color:var(--ink)">Sahabat di Kota Botanica</p>
+        <div style="text-align:center;max-width:600px;margin-inline:auto" class="reveal">
+          <p class="eyebrow" style="justify-content:center;color:var(--ink)">Sahabat Petualangan</p>
           <h2 class="section-title" id="tim-title">Kenalan dengan tim Superglen!</h2>
-          <p class="section-lead" style="margin-inline:auto;color:var(--ink)">Setiap karakter membantu anak belajar kerja sama, keberanian, dan rasa ingin tahu.</p>
+          <p class="section-lead" style="margin-inline:auto;color:var(--ink)">Tiga sahabat cilik yang mengajak anak belajar berani, pintar, dan suka menolong.</p>
         </div>
 
         <div class="team-grid">
           <article class="hero-card featured reveal">
-            <img src="./assets/hero-superglen.webp" alt="Superglen">
+            <div class="hero-card-stage">
+              <img src="./assets/hero-superglen.webp" alt="Superglen">
+            </div>
             <h3>Superglen</h3>
-            <p>Glen dengan kostum Barongsai berteknologi roket. Selalu siap menolong warga yang kesulitan.</p>
-            <span class="char-quote">"Ayo kita tolong Kota Botanica!"</span>
+            <p>Glen dengan baju Barongsai berteknologi roket yang selalu siap menolong seisi kota.</p>
+            <span class="char-quote">“Ayo kita bantu warga Botanica!”</span>
           </article>
 
           <article class="hero-card reveal">
-            <img src="./assets/char-nino.webp" alt="Nino">
-            <h3 style="color:var(--nino-blue)">Nino</h3>
-            <p>Sahabat AI pintar dari laboratorium kuno yang memandu misi dan membacakan kuis dengan sabar.</p>
-            <span class="char-quote">"Jangan takut salah, coba lagi!"</span>
+            <div class="hero-card-stage">
+              <img src="./assets/char-nino.webp" alt="Nino">
+            </div>
+            <h3 style="color:var(--nino)">Nino</h3>
+            <p>Sahabat AI pintar dari laboratorium kuno yang setia memandu misi dan membacakan kuis.</p>
+            <span class="char-quote">“Salah nggak apa-apa, coba lagi!”</span>
           </article>
 
           <article class="hero-card reveal">
-            <img src="./assets/char-aara.webp" alt="Aara">
-            <h3 style="color:var(--aara-orange)">Aara</h3>
-            <p>Teman sekolah paling cerdas dan pemberani. Jago menemukan petunjuk rahasia di seluruh kota.</p>
-            <span class="char-quote">"Lihat! Ada jejak di dekat pasar!"</span>
+            <div class="hero-card-stage">
+              <img src="./assets/char-aara.webp" alt="Aara">
+            </div>
+            <h3 style="color:var(--aara)">Aara</h3>
+            <p>Teman sekolah paling cerdas dan pemberani. Jago menemukan petunjuk di setiap sudut kota.</p>
+            <span class="char-quote">“Lihat! Ada jejak di dekat pasar!”</span>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SECTION 5B: MINI-GAME JINAKKAN 8 MUSUH (STARLIT PARALLAX)
+         SECTION 6B: MINI-GAME JINAKKAN 8 MUSUH (MOON & STARFIELD PARALLAX)
          ==================================================================== -->
     <section class="tame-section" id="musuh" aria-labelledby="musuh-title">
-      <div class="starfield" id="starfield" data-scroll-speed="0.12" aria-hidden="true"></div>
+      <div class="moon-parallax" data-scroll-y="0.2" aria-hidden="true"></div>
+      <div class="starfield" id="starfield" data-scroll-y="0.12" aria-hidden="true"></div>
 
       <div class="wrap">
         <div class="tame-head reveal">
-          <p class="eyebrow">Mini-Game Interaktif · Tanpa Kekerasan</p>
-          <h2 class="section-title" id="musuh-title">Mereka bikin rusuh.<br><span style="color:var(--gold)">Ayo jinakkan jadi teman!</span></h2>
+          <p class="eyebrow">Mini-Game Tanpa Kekerasan</p>
+          <h2 class="section-title" id="musuh-title">Mereka bikin ribut.<br><span style="color:var(--gold)">Ayo jinakkan jadi teman!</span></h2>
           <p class="section-lead">
-            Di Superglen tidak ada yang disakiti. Coba ketuk <strong>Jinakkan!</strong> pada 8 bos lucu dari Part 1 &amp; Part 2 di bawah ini untuk membuat Kota Botanica damai!
+            Di Superglen tidak ada musuh yang disakiti. Ketuk <strong>✨ Jinakkan!</strong> pada 8 bos lucu dari Part 1 &amp; Part 2 di bawah ini supaya Kota Botanica kembali damai!
           </p>
         </div>
 
         <div class="peace-meter reveal">
           <div class="peace-meter-top">
-            <span>Meteran Damai Kota Botanica</span>
+            <span>Meteran Damai Botanica</span>
             <span id="peace-counter">0 / 8 Dijinakkan</span>
           </div>
           <div class="peace-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="peace-bar-wrap">
@@ -464,41 +555,39 @@
           </div>
         </div>
 
-        <div class="enemy-grid" id="enemy-grid">
-          <!-- Populated by app.js with all 8 RGBA character cutouts -->
-        </div>
+        <div class="enemy-grid" id="enemy-grid"></div>
 
         <div class="peace-victory" id="peace-victory" hidden>
           <div>
-            <h3 style="font-size:26px">🏆 Hore! Semua 8 Musuh Sudah Jadi Sahabat!</h3>
-            <p style="margin:4px 0 0;font-weight:800">Begitulah cara Superglen mengajarkan empati tanpa kekerasan. Siap bertualang langsung di Kota Botanica 3D?</p>
+            <h3 style="font-size:23px">🏆 Hore! Semua 8 Musuh Sudah Jadi Sahabat!</h3>
+            <p style="margin:4px 0 0;font-weight:800;font-size:15px">Begitulah cara Superglen menyelesaikan masalah: penuh empati, tanpa kekerasan.</p>
           </div>
-          <a class="btn btn-red" href="https://main.superglen.id" target="_blank" rel="noopener" data-play-link>▶ Main Sekarang Gratis</a>
+          <a class="btn btn-red" href="https://main.superglen.id" target="_blank" rel="noopener" data-play-link>▶ Main Gratis Sekarang</a>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SECTION 6: COBA NAMA SI KECIL (PERSONAL MAGIC PREVIEW)
+         SECTION 7: BAYANGKAN ANAKMU JADI PAHLAWANNYA
          ==================================================================== -->
     <section class="name-magic-section" id="nama-pahlawan" aria-labelledby="nama-title">
       <div class="wrap">
-        <div class="name-magic-card reveal">
+        <div class="name-magic-card grid-safe reveal">
           <div>
-            <p class="eyebrow">Keajaiban Personal untuk Si Kecil</p>
-            <h2 id="nama-title">Bayangkan kalau anakmu sendiri jadi pahlawannya.</h2>
+            <p class="eyebrow">Coba Pratinjau Nama Si Kecil</p>
+            <h2 id="nama-title">Bayangkan kalau anakmu sendiri yang dipanggil pahlawan.</h2>
             <p class="lead-light">
-              Ketik nama panggilan si kecil di bawah ini untuk melihat pratinjau langsung bagaimana Nino memanggil namanya di Kota Botanica — lengkap dengan pesan hangat darimu di layar akhir!
+              Ketik nama panggilan anakmu di bawah ini — langsung lihat Nino memanggil namanya dan baca pesan hangat darimu di layar akhir!
             </p>
 
             <div class="magic-form">
               <div class="field-group">
-                <label for="child-name-input">Nama panggilan si kecil</label>
+                <label for="child-name-input">Nama panggilan anak</label>
                 <input type="text" id="child-name-input" class="text-input" maxlength="12" value="Raka" placeholder="Contoh: Raka, Alya, Kenzo">
               </div>
 
               <div class="field-group">
-                <label>Panggilan untuk kamu</label>
+                <label>Kamu dipanggil apa oleh si kecil?</label>
                 <div class="role-pills" id="parent-role-pills">
                   <button type="button" class="role-pill active" data-role="Ayah">Ayah</button>
                   <button type="button" class="role-pill" data-role="Bunda">Bunda</button>
@@ -508,7 +597,7 @@
               </div>
 
               <div class="field-group">
-                <label for="parent-msg-input">Pesan hangat untuknya</label>
+                <label for="parent-msg-input">Pesan kecil darimu</label>
                 <input type="text" id="parent-msg-input" class="text-input" style="font-size:15px" maxlength="64" value="bermimpilah dan berimajinasilah sepuas kamu.">
               </div>
             </div>
@@ -522,14 +611,12 @@
                 <p>
                   <strong>Nino:</strong> Cepat ke pasar, <strong class="hero-highlight-name" id="preview-super-name">Super Raka</strong>! Warga butuh bantuanmu!
                 </p>
-                <button type="button" class="voice-mini-btn" id="speak-hero-name-btn" title="Dengar Nino memanggil nama anakmu" aria-label="Dengar Nino memanggil nama anak">
-                  🔊
-                </button>
+                <button type="button" class="voice-mini-btn" id="speak-hero-name-btn" title="Dengar Nino memanggil nama anakmu" aria-label="Dengar Nino memanggil nama anak">🔊</button>
               </div>
             </div>
 
             <div class="ending-screen-preview">
-              <p class="ending-label">PRATINJAU LAYAR AKHIR GAME</p>
+              <p class="ending-label">PRATINJAU LAYAR AKHIR</p>
               <p class="ending-title" id="preview-ending-title">Dari Ayah, untuk Raka.</p>
               <p class="ending-msg" id="preview-ending-msg">Raka, bermimpilah dan berimajinasilah sepuas kamu.</p>
             </div>
@@ -539,104 +626,30 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 7: CERITA DI BALIK SUPERGLEN (DADDY & GLEN + REAL VIDEO!)
-         ==================================================================== -->
-    <section class="story-section" id="cerita" aria-labelledby="cerita-title">
-      <div class="story-big-g" id="story-big-g" data-scroll-speed="-0.14" aria-hidden="true">G</div>
-
-      <div class="wrap story-layout">
-        <div class="story-copy reveal">
-          <p class="eyebrow">Cerita Nyata di Balik Superglen</p>
-          <h2 id="cerita-title">Dibuat seorang ayah, <span>untuk anaknya.</span></h2>
-
-          <p>
-            Superglen lahir dari celotehan Glen tentang pahlawan kecil berkostum Barongsai merah yang menolong kotanya. Cerita-cerita polos yang biasanya hilang begitu anak tertidur.
-          </p>
-          <p>
-            <strong>Saya bukan programmer.</strong> Tapi saya ingin Glen tumbuh dengan satu keyakinan: <em>apa yang ia bayangkan itu berharga dan layak diwujudkan.</em> Jadi kami membangunnya bersama, malam demi malam. Glen memberi ide, menguji setiap misi, dan jadi pemain pertamanya.
-          </p>
-          <p>
-            Setiap kali Glen tertawa terbahak-bahak melihat pahlawan ciptaannya terbang di layar TV ruang tamu, semua rasa lelah itu langsung terbayar.
-          </p>
-
-          <blockquote class="story-quote">
-            “Mimpi seorang anak layak dianggap serius.”
-          </blockquote>
-
-          <p>
-            Untuk semua Ayah dan Bunda di Indonesia yang juga ingin mimpi anaknya didengar: <strong>Superglen kami bagikan gratis, tanpa iklan, untuk semua anak.</strong>
-          </p>
-
-          <div class="signature-row">
-            <span class="signature-hand">Daddy &amp; Glen</span>
-            <div class="social-pills" aria-label="Ikuti perjalanan Daddy dan Glen">
-              <a class="social-pill" href="https://tiktok.com" target="_blank" rel="noopener" data-social="tiktok">TikTok</a>
-              <a class="social-pill" href="https://instagram.com" target="_blank" rel="noopener" data-social="instagram">Instagram</a>
-              <a class="social-pill" href="https://threads.net" target="_blank" rel="noopener" data-social="threads">Threads</a>
-              <a class="social-pill" href="https://x.com" target="_blank" rel="noopener" data-social="x">X</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Authentic Polaroid Scrapbook + Real Glen Video -->
-        <div class="scrapbook-grid reveal">
-          <figure class="polaroid" data-scroll-speed="-0.03">
-            <div class="polaroid-media">
-              <img src="./assets/photo-glen-barongsai.webp" alt="Glen kecil memakai kepala barongsai merah">
-            </div>
-            <figcaption>Dari kecil sudah jadi barongsai</figcaption>
-          </figure>
-
-          <figure class="polaroid" data-scroll-speed="0.04">
-            <div class="polaroid-media">
-              <video id="glen-video" src="./assets/video-glen-dance.mp4" autoplay muted loop playsinline aria-label="Glen berkostum barongsai menari di depan TV yang menampilkan game Superglen"></video>
-              <span class="video-tag">VIDEO ASLI</span>
-              <button type="button" class="video-toggle-btn" id="video-toggle-btn" aria-label="Jeda atau putar video Glen">⏸</button>
-            </div>
-            <figcaption>Superglen di TV, Superglen di ruang tamu!</figcaption>
-          </figure>
-
-          <figure class="polaroid" data-scroll-speed="-0.02">
-            <div class="polaroid-media">
-              <img src="./assets/photo-glen-bahu.webp" alt="Glen duduk di bahu Daddy menonton barongsai">
-            </div>
-            <figcaption>Nonton barongsai di bahu Daddy</figcaption>
-          </figure>
-
-          <figure class="polaroid" data-scroll-speed="0.03">
-            <div class="polaroid-media">
-              <img src="./assets/photo-batik-kembar.webp" alt="Glen di bahu Daddy memakai batik kembar">
-            </div>
-            <figcaption>Tim terbaik sepanjang masa</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 8: SAWERIA DONATION HUB & LIVE DINDING PAHLAWAN
+         SECTION 8: TRAKTIR DADDY & GLEN (SAWERIA HUB + DINDING PAHLAWAN)
          ==================================================================== -->
     <section class="saweria-section" id="dukung" aria-labelledby="dukung-title">
-      <div class="wrap saweria-layout">
+      <div class="saweria-hearts-bg" id="saweria-hearts-bg" data-scroll-y="-0.15" aria-hidden="true"></div>
+
+      <div class="wrap saweria-layout grid-safe">
         <div class="saweria-intro reveal">
           <figure class="daddy-glen-polaroid">
             <img src="./assets/photo-daddy-glen.webp" alt="Daddy dan Glen tersenyum bersama">
             <figcaption>Terima kasih banyak! ♥</figcaption>
           </figure>
 
-          <h2 id="dukung-title">Anak senang main?<br><span>Traktir Daddy &amp; Glen.</span></h2>
+          <h2 id="dukung-title">Kalau si kecil ikut senyum, <span>traktir Daddy &amp; Glen yuk.</span></h2>
           <p>
-            Kami berjanji menjaga Superglen tetap <strong>100% gratis dan bebas iklan</strong> untuk semua anak Indonesia. Kalau kehadiran Superglen membuat si kecil tersenyum sambil belajar, dukungan Ayah &amp; Bunda di Saweria sangat berarti bagi kami.
+            Superglen kami bagikan gratis dan tanpa iklan supaya anak mana pun di Indonesia bisa ikut main. Kalau Ayah &amp; Bunda merasa karya kecil ini bermanfaat, traktiran sekecil apa pun di Saweria sangat membantu kami terus berkarya.
           </p>
 
           <ul class="promise-bullets">
-            <li><span>★</span> 100% donasi dipakai untuk server, suara karakter &amp; chapter baru</li>
+            <li><span>★</span> 100% dipakai untuk biaya server, suara karakter &amp; chapter baru</li>
             <li><span>★</span> Bisa pakai QRIS, GoPay, OVO, DANA, ShopeePay, LinkAja</li>
-            <li><span>★</span> Nama keluarga/anakmu kami abadikan di Dinding Pahlawan</li>
+            <li><span>★</span> Nama keluarga/anakmu kami pasang di Dinding Pahlawan</li>
           </ul>
         </div>
 
-        <!-- Interactive Saweria Treat Picker & Live Hero Wall Preview -->
         <div class="saweria-box reveal">
           <div class="saweria-box-head">
             <h3>Pilih Traktiran untuk Tim</h3>
@@ -645,51 +658,38 @@
 
           <div class="treat-grid" id="treat-grid" role="radiogroup" aria-label="Pilihan traktiran Saweria">
             <button type="button" class="treat-btn" data-treat="0" aria-checked="false" role="radio">
-              <div class="treat-top">
-                <span class="treat-icon" aria-hidden="true">🍦</span>
-                <span class="treat-price">Rp 15.000</span>
-              </div>
+              <div class="treat-top"><span class="treat-icon" aria-hidden="true">🍦</span><span class="treat-price">Rp 15.000</span></div>
               <strong>Es Krim Glen</strong>
               <small>Bantu biaya server harian</small>
             </button>
 
             <button type="button" class="treat-btn selected" data-treat="1" aria-checked="true" role="radio">
-              <div class="treat-top">
-                <span class="treat-icon" aria-hidden="true">☕</span>
-                <span class="treat-price">Rp 35.000</span>
-              </div>
+              <div class="treat-top"><span class="treat-icon" aria-hidden="true">☕</span><span class="treat-price">Rp 35.000</span></div>
               <strong>Kopi Begadang Daddy</strong>
-              <small>Temani bangun fitur &amp; kostum baru</small>
+              <small>Temani bikin fitur &amp; kostum baru</small>
             </button>
 
             <button type="button" class="treat-btn" data-treat="2" aria-checked="false" role="radio">
-              <div class="treat-top">
-                <span class="treat-icon" aria-hidden="true">🎙️</span>
-                <span class="treat-price">Rp 75.000</span>
-              </div>
+              <div class="treat-top"><span class="treat-icon" aria-hidden="true">🎙️</span><span class="treat-price">Rp 75.000</span></div>
               <strong>Suara &amp; Kuis Baru</strong>
-              <small>Tambah soal &amp; suara karakter</small>
+              <small>Tambah soal &amp; sulih suara karakter</small>
             </button>
 
             <button type="button" class="treat-btn" data-treat="3" aria-checked="false" role="radio">
-              <div class="treat-top">
-                <span class="treat-icon" aria-hidden="true">🏰</span>
-                <span class="treat-price">Rp 150.000</span>
-              </div>
+              <div class="treat-top"><span class="treat-icon" aria-hidden="true">🏰</span><span class="treat-price">Rp 150.000</span></div>
               <strong>Sponsor Chapter Baru</strong>
               <small>Wujudkan peta &amp; bos baru Botanica</small>
             </button>
           </div>
 
           <div class="impact-callout" id="treat-impact">
-            ☕ <strong>Dampaknya:</strong> Menemani Daddy mengembangkan fitur baru, kostum baru, dan memastikan game tetap lancar tanpa iklan di semua HP!
+            ☕ <strong>Kopi Begadang Daddy:</strong> Menemani Daddy mengembangkan fitur baru, kostum baru, dan menjaga game tetap lancar tanpa iklan.
           </div>
 
-          <!-- Live Dinding Pahlawan Name Preview -->
           <div class="wall-preview-box">
-            <label for="donor-name-input">Lihat namamu di Dinding Pahlawan (pratinjau langsung):</label>
+            <label for="donor-name-input">Coba lihat namamu di Dinding Pahlawan:</label>
             <div class="wall-input-row">
-              <input type="text" id="donor-name-input" maxlength="28" placeholder="Contoh: Keluarga Raka / Bunda Alya">
+              <input type="text" id="donor-name-input" maxlength="28" placeholder="Contoh: Keluarga Raka">
               <button type="button" class="btn btn-gold btn-sm" id="preview-wall-btn">Pasang ★</button>
             </div>
             <div class="live-plaque" id="live-plaque">
@@ -703,19 +703,16 @@
               ♥ Traktir lewat Saweria (Rp 35.000)
             </a>
             <p class="saweria-sub-note">
-              Nominal di Saweria bebas seikhlasnya · Atau <a href="https://main.superglen.id" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--red)" data-play-link>langsung main dulu gratis →</a>
+              Nominal di Saweria bebas seikhlasnya · Atau <a href="https://main.superglen.id" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--red)" data-play-link>coba main dulu gratis →</a>
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Scrolling Dinding Pahlawan Ribbon -->
       <div class="hero-wall-ribbon" aria-label="Dinding Pahlawan pendukung Superglen">
-        <div class="marquee-track" id="hero-wall-track">
-          <!-- Populated by app.js -->
-        </div>
+        <div class="marquee-track" id="hero-wall-track"></div>
       </div>
-      <p class="wall-caption">Dinding Pahlawan — nama para Ayah, Bunda &amp; donatur Saweria tampil di sini dan di layar kredit akhir game.</p>
+      <p class="wall-caption">Dinding Pahlawan — nama para pendukung Saweria tampil di sini dan di layar akhir game.</p>
     </section>
 
     <!-- ====================================================================
@@ -725,68 +722,56 @@
       <div class="wrap faq-wrap">
         <div class="faq-head reveal">
           <p class="eyebrow">Tanya Jawab Orang Tua</p>
-          <h2 class="section-title" id="faq-title">Pertanyaan yang sering ditanyakan Ayah &amp; Bunda</h2>
+          <h2 class="section-title" id="faq-title">Hal yang sering ditanyakan Ayah &amp; Bunda</h2>
         </div>
 
         <div class="faq-list reveal">
           <details class="faq-item" open>
-            <summary>Apa saja yang dipelajari anak saat bermain Superglen?<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Anak belajar berhitung dasar, membaca suku kata, kosakata bahasa Inggris, pengenalan bahasa Mandarin, dan menebak suara hewan. Semua soal dibacakan dengan suara dan muncul alami di sela misi petualangan.</p>
+            <summary>Apa saja yang dipelajari anak saat main Superglen?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Anak belajar berhitung ringan, membaca suku kata, kosakata bahasa Inggris, pengenalan bahasa Mandarin, dan mengenal suara hewan. Semua soal dibacakan dengan suara dan muncul alami di sela petualangan.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Apakah benar-benar gratis dan tidak ada iklan atau beli-beli?<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Ya, 100% gratis tanpa iklan dan tanpa pembelian dalam game (no top-up). Semua koin dan 4 kostum Superglen (Merah Klasik, Emas, Merah Putih, Hologram) hanya didapat dari bermain dan menjawab kuis.</p>
+            <summary>Benaran gratis tanpa iklan dan tanpa beli-beli?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Ya, 100% gratis, nol iklan, dan nol pembelian dalam game. Semua koin dan 4 kostum Superglen didapat murni dari bermain dan menjawab kuis.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Apakah aman untuk anak usia 5–6 tahun?<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Sangat aman. Tidak ada kolom chat, tidak perlu buat akun, dan kami tidak mengumpulkan data anak. Selain itu, tidak ada game over atau kekerasan — semua musuh dijinakkan menjadi sahabat.</p>
+            <summary>Aman dimainkan anak usia 5–6 tahun?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Sangat aman. Tidak ada kolom chat, tidak perlu buat akun, tidak ada data anak yang diambil, tidak ada game over, dan semua musuh dijinakkan jadi teman.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Perlu unduh aplikasi di Play Store atau App Store?<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Tidak perlu install! Cukup klik Main Gratis dan game langsung terbuka di browser HP Android, iPhone, iPad, tablet, maupun laptop. Bisa juga ditambahkan ke layar utama (Add to Home Screen).</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Bagaimana cara mendukung Daddy &amp; Glen agar Superglen terus berkembang?<span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Ayah dan Bunda bisa berdonasi seikhlasnya lewat tombol Saweria di atas (mendukung QRIS, GoPay, OVO, DANA, ShopeePay). Setiap donasi membantu biaya server, perekaman suara karakter, dan pembuatan chapter baru Kota Botanica.</p>
+            <summary>Perlu download aplikasi dulu?<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Tidak perlu install! Cukup klik Main Gratis dan game langsung jalan di Safari iPhone, Chrome Android, iPad, maupun laptop.</p>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ======================================================================
-       FOOTER
-       ====================================================================== -->
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <img src="./assets/icon-superglen.webp" width="64" height="64" alt="Superglen">
+        <img src="./assets/icon-superglen.webp" width="56" height="56" alt="Superglen">
         <div>
           <div class="footer-title">Superglen</div>
-          <p class="footer-sub">Pahlawan Barongsai Super · Dibuat dengan cinta di Indonesia</p>
+          <p class="footer-sub">Pahlawan Barongsai Super · Dibuat oleh Daddy &amp; Glen di Indonesia</p>
         </div>
       </div>
 
       <div class="footer-actions">
         <a class="btn btn-red btn-sm" href="https://main.superglen.id" target="_blank" rel="noopener" data-play-link>▶ Main Gratis</a>
-        <a class="btn btn-gold btn-sm" href="#dukung">♥ Dukung via Saweria</a>
+        <a class="btn btn-gold btn-sm" href="#dukung">♥ Saweria</a>
         <a class="btn btn-cream btn-sm" href="#mulai">Ke Atas ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Smart Floating Action Dock (appears after scrolling past hero) -->
+  <!-- Slim Smart Floating Dock (Auto-hides on Hero & Saweria so zero overlap!) -->
   <div class="floating-dock" id="floating-dock" role="region" aria-label="Aksi cepat">
-    <a class="btn btn-red" href="https://main.superglen.id" target="_blank" rel="noopener" data-play-link>
-      ▶ Main Gratis
-    </a>
-    <a class="btn btn-gold" href="#dukung">
-      ♥ Saweria
-    </a>
+    <a class="btn btn-red" href="https://main.superglen.id" target="_blank" rel="noopener" data-play-link>▶ Main Gratis</a>
+    <a class="btn btn-gold" href="#dukung">♥ Saweria</a>
     <button type="button" class="dock-close" id="dock-close" aria-label="Sembunyikan tombol cepat">×</button>
   </div>
 
