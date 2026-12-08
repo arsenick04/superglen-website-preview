@@ -345,21 +345,21 @@
       occ1.style.opacity = String(1 - o1Out);
       occ1.style.transform = `translate3d(${(cmx * -18 - o1Out * 120).toFixed(1)}px, ${(cmy * -10 - o1Out * 40).toFixed(1)}px, 0) scale(${(1 + o1Out * 0.18).toFixed(3)})`;
 
-      const o2In = range01(p, 0.28, 0.46);
-      const o2Out = range01(p, 0.60, 0.78);
+      const o2In = range01(p, 0.28, 0.44);
+      const o2Out = range01(p, 0.54, 0.65);
       const o2Op = o2In * (1 - o2Out);
       occ2.style.opacity = o2Op.toFixed(3);
-      occ2.style.transform = `translate3d(${(cmx * -16 + (1 - o2In) * 90 - o2Out * 90).toFixed(1)}px, ${(cmy * -8).toFixed(1)}px, 0) scale(${(0.92 + o2In * 0.12).toFixed(3)})`;
+      occ2.style.transform = `translate3d(${(cmx * -16 + (1 - o2In) * 70 - o2Out * 70).toFixed(1)}px, ${(cmy * -8).toFixed(1)}px, 0) scale(${(0.92 + o2In * 0.1).toFixed(3)})`;
 
-      const o3In = range01(p, 0.66, 0.86);
+      const o3In = range01(p, 0.67, 0.82);
       occ3.style.opacity = o3In.toFixed(3);
-      occ3.style.transform = `translate3d(${(cmx * -14).toFixed(1)}px, ${((1 - o3In) * 60).toFixed(1)}px, 0) scale(${(0.88 + o3In * 0.14).toFixed(3)})`;
+      occ3.style.transform = `translate3d(${(cmx * -14).toFixed(1)}px, ${((1 - o3In) * 44).toFixed(1)}px, 0) scale(${(0.9 + o3In * 0.1).toFixed(3)})`;
 
       // 3. PINNED SUPERGLEN 3D CHOREOGRAPHY (Tilts into flight in Act 2, settles in Act 3!)
-      const flyArc = Math.sin(range01(p, 0.25, 0.82) * Math.PI); // 0 -> 1 -> 0 smooth bell curve!
-      const glenScale = 1 + flyArc * 0.12;
-      const glenRot = -flyArc * 8 + cmx * 4;
-      const glenY = -flyArc * 26 + cmy * 10;
+      const flyArc = Math.sin(range01(p, 0.25, 0.80) * Math.PI); // 0 -> 1 -> 0 smooth bell curve!
+      const glenScale = 1 + flyArc * 0.10;
+      const glenRot = -flyArc * 7 + cmx * 4;
+      const glenY = -flyArc * 22 + cmy * 10;
       const glenX = cmx * 16;
       pinnedGlen.style.transform = `translate3d(${glenX.toFixed(1)}px, ${glenY.toFixed(1)}px, 0) rotate(${glenRot.toFixed(1)}deg) scale(${glenScale.toFixed(3)})`;
 
@@ -368,31 +368,32 @@
       pinnedFlames.style.transform = `translateX(-50%) scale(${(0.3 + flyArc * 0.85).toFixed(2)})`;
 
       // 4. ACT 1 MONSTERS SWOOP OUT IN 3D DEPTH AS ACT 2 BEGINS
-      const mOut = range01(p, 0.22, 0.48);
+      const mOut = range01(p, 0.20, 0.42);
       const mOp = 1 - mOut;
       actorElang.style.opacity = mOp.toFixed(3);
       actorElang.style.pointerEvents = mOp > 0.35 ? 'auto' : 'none';
-      actorElang.style.transform = `translate3d(${(-mOut * 160 + cmx * 24).toFixed(1)}px, ${(-mOut * 90 + cmy * 12).toFixed(1)}px, 0) scale(${(1 - mOut * 0.35).toFixed(3)}) rotate(${(-mOut * 18).toFixed(1)}deg)`;
+      actorElang.style.transform = `translate3d(${(-mOut * 140 + cmx * 24).toFixed(1)}px, ${(-mOut * 80 + cmy * 12).toFixed(1)}px, 0) scale(${(1 - mOut * 0.35).toFixed(3)}) rotate(${(-mOut * 18).toFixed(1)}deg)`;
 
       actorGorila.style.opacity = mOp.toFixed(3);
       actorGorila.style.pointerEvents = mOp > 0.35 ? 'auto' : 'none';
-      actorGorila.style.transform = `translate3d(${(mOut * 160 + cmx * 20).toFixed(1)}px, ${(mOut * 80 + cmy * 10).toFixed(1)}px, 0) scale(${(1 - mOut * 0.35).toFixed(3)}) rotate(${(mOut * 16).toFixed(1)}deg)`;
+      actorGorila.style.transform = `translate3d(${(mOut * 140 + cmx * 20).toFixed(1)}px, ${(mOut * 70 + cmy * 10).toFixed(1)}px, 0) scale(${(1 - mOut * 0.35).toFixed(3)}) rotate(${(mOut * 16).toFixed(1)}deg)`;
 
-      // 5. ACT 2–3 FRIENDS (NINO & AARA) ORBIT IN WITH 3D PERSPECTIVE!
-      const fIn = range01(p, 0.34, 0.58);
+      // 5. ACT 2–3 FRIENDS (NINO & AARA) ORBIT IN CLEANLY INSIDE VIEWPORT!
+      const fIn = range01(p, 0.28, 0.48);
+      const sideDist = window.innerWidth < 640 ? 52 : 110;
       actorNino.style.opacity = fIn.toFixed(3);
-      actorNino.style.transform = `translate3d(${((1 - fIn) * -130 + cmx * 22).toFixed(1)}px, ${((1 - fIn) * 60 + cmy * 8).toFixed(1)}px, 0) rotateY(${((1 - fIn) * 35).toFixed(1)}deg) scale(${(0.75 + fIn * 0.25).toFixed(3)})`;
+      actorNino.style.transform = `translate3d(${((1 - fIn) * -sideDist + cmx * 18).toFixed(1)}px, ${((1 - fIn) * 44 + cmy * 8).toFixed(1)}px, 0) rotateY(${((1 - fIn) * 28).toFixed(1)}deg) scale(${(0.8 + fIn * 0.2).toFixed(3)})`;
 
       actorAara.style.opacity = fIn.toFixed(3);
-      actorAara.style.transform = `translate3d(${((1 - fIn) * 130 + cmx * 18).toFixed(1)}px, ${((1 - fIn) * 60 + cmy * 8).toFixed(1)}px, 0) rotateY(${((1 - fIn) * -35).toFixed(1)}deg) scale(${(0.75 + fIn * 0.25).toFixed(3)})`;
+      actorAara.style.transform = `translate3d(${((1 - fIn) * sideDist + cmx * 16).toFixed(1)}px, ${((1 - fIn) * 44 + cmy * 8).toFixed(1)}px, 0) rotateY(${((1 - fIn) * -28).toFixed(1)}deg) scale(${(0.8 + fIn * 0.2).toFixed(3)})`;
 
-      // 6. ACT 3 ORBITING TRUST CHIPS FAN OUT!
-      const bIn = range01(p, 0.68, 0.90);
+      // 6. ACT 3 TRUST CHIPS FAN IN CLEANLY BELOW CHARACTERS!
+      const bIn = range01(p, 0.68, 0.86);
       orbitBadges.style.opacity = bIn.toFixed(3);
-      orbitBadges.style.transform = `scale(${(0.84 + bIn * 0.16).toFixed(3)})`;
+      orbitBadges.style.transform = `translateY(${((1 - bIn) * 18).toFixed(1)}px) scale(${(0.92 + bIn * 0.08).toFixed(3)})`;
 
       // Update Act Indicators & Copy smoothly
-      const currentAct = p < 0.34 ? 1 : p < 0.68 ? 2 : 3;
+      const currentAct = p < 0.34 ? 1 : p < 0.67 ? 2 : 3;
       if (currentAct !== lastAct) {
         lastAct = currentAct;
         dot1.classList.toggle('active', currentAct === 1);
@@ -402,7 +403,7 @@
         if (currentAct === 1) {
           if (!(heroTamed.elang && heroTamed.gorila)) actPill.textContent = '⚡ Sentuh Elang & Gorila untuk Jinakkan!';
           cinemaHeadline.innerHTML = 'Main jadi pahlawan, <span>pulang bawa ilmu.</span>';
-          cinemaSub.textContent = 'Game 3D gratis usia 4+ · Tanpa iklan · Langsung di browser HP.';
+          cinemaSub.textContent = 'Game 3D seru & mendidik untuk anak 4+ tahun · Tanpa iklan · Langsung di browser HP.';
           scrollCue.textContent = '↓ Scroll pelan lihat aksinya';
         } else if (currentAct === 2) {
           actPill.textContent = '🚀 Roket Menyala · Jelajah Kota Botanica!';
@@ -410,7 +411,7 @@
           cinemaSub.textContent = 'Berhitung, membaca, Inggris & Mandarin bersama Nino & Aara.';
           scrollCue.textContent = '↓ Terus scroll ke kisah kami';
         } else {
-          actPill.textContent = '🛡️ 100% Aman & Gratis untuk Anak 4+';
+          actPill.textContent = '🛡️ 100% Aman & Gratis · Usia 4+ Tahun';
           cinemaHeadline.innerHTML = 'Seru buat anak, <span>tenang buat ortu.</span>';
           cinemaSub.textContent = 'Nol iklan, nol top-up, nol game over, nol kekerasan.';
           scrollCue.textContent = '↓ Lanjut ke Kisah Daddy & Glen';
@@ -597,7 +598,7 @@
   const GALLERY_ITEMS = [
     { id: 'fly', pill: '🚀 Terbang', tag: 'Favorit Anak', title: 'Terbang dengan Roket', desc: 'Melesat tinggi di langit Kota Botanica!', img: './assets/feat-fly.webp', sfx: 'rocket', sfxTxt: '🔊 Roket' },
     { id: 'laser', pill: '⚡ Lawan Bos', tag: 'Seru & Aman', title: 'Lawan Gorila & Elang', desc: 'Jinakkan Raja Gorila, Elang Belang & 8 bos usil jadi sahabat!', img: './assets/feat-laser.webp', sfx: 'laser', sfxTxt: '🔊 Sinar' },
-    { id: 'quiz', pill: '📚 Kuis 4+', tag: 'Favorit Ortu', title: 'Belajar Sambil Main', desc: 'Berhitung, membaca, Inggris & Mandarin bersuara.', img: './assets/feat-quiz.webp', sfx: 'coin', sfxTxt: '🔊 Koin' },
+    { id: 'quiz', pill: '📚 Kuis Usia 4+', tag: 'Favorit Ortu', title: 'Belajar Sambil Main', desc: 'Berhitung, membaca, Inggris & Mandarin bersuara.', img: './assets/feat-quiz.webp', sfx: 'coin', sfxTxt: '🔊 Koin' },
     { id: 'bike', pill: '🚲 Sepeda', tag: 'Eksplorasi', title: 'Gowes Keliling Kota', desc: 'Ambil sepeda terparkir dan bunyikan belnya!', img: './assets/feat-bike.webp', sfx: 'bike', sfxTxt: '🔔 Kring!' },
     { id: 'skate', pill: '🛹 Skateboard', tag: 'Eksplorasi', title: 'Meluncur di Alun-Alun', desc: 'Koleksi koin emas sambil main papan luncur.', img: './assets/feat-skate.webp', sfx: 'pop', sfxTxt: '🔊 Meluncur' },
     { id: 'cheetah', pill: '🐆 Cheetah', tag: 'Part 2', p2: true, title: 'Lomba Lari Cheetah', desc: 'Adu cepat di Padang Savana melawan Cheetah!', img: './assets/feat-cheetah-race.webp', sfx: 'rocket', sfxTxt: '🔊 Cepat!' },
